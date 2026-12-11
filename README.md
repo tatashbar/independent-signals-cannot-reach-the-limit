@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 11 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25108505 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25108506 .
+
 ## What this is
 
 A paper (`paper/independent_signals.pdf`, with its LaTeX source `paper/independent_signals.tex`) and the
