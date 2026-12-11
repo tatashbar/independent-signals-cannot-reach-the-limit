@@ -1,0 +1,1182 @@
+\documentclass[11pt]{article}
+% independent_signals.tex -- "When Independent Signals Cannot Reach the Limit".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={When Independent Signals Cannot Reach the Limit},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{claimR}{Claim R}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+
+\title{When Independent Signals Cannot Reach the Limit}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Even when correlated private signals implement a target exactly in the least equilibrium, conditionally independent private signals may only approach it: the set of outcome laws they implement need not be closed. We show this in two-player, two-state coordination games where the actors have opposite favorable states. A sharp threshold in payoff effects separates an open family with unbounded alphabet requirements from a family in which three labels per player always suffice. The former includes a rational game with a rational target law. Finite independent designs approach the target, but without a public signal no independent design reaches it, even with arbitrary standard Borel private signal spaces. For a fixed target in this family, each player needs order \(\varepsilon^{-1/2}\) labels to achieve total variation error \(\varepsilon\). Correlated private signals reach the same target exactly. With \(K\) labels per player, the infimal dependence of the messages is of order \(K^{-4}\), the infimal informative seed cost is of order \(K^{-2}\), and the infimal seed entropy is of order \(K^{-2}\log K\); a binary seed attains these orders. One public bit, followed by private signals that are independent given the announcement and the state, also reaches short targets exactly. A three-player example shows the same gap, and the same rate, through a coercive control inequality instead of a two-dimensional integration identity. For a rational monotone designer objective, the best values with independent, public-plus-independent and correlated signals are strictly ordered, \(7/5<W_{\rm pub}<29/20\), and none is attained. For the independent and correlated values the label requirements are sharp, of order \(\varepsilon^{-1/2}\) and \(\log(1/\varepsilon)\). The public value exceeds \(1.40434901\); an exact interval computation places it below \(1.40434902\) under a reduction to designs with one tight hold, for which we give only an outline.
+\end{abstract}
+
+\noindent\textbf{Keywords:} information design; least equilibrium; binary-action supermodular games; conditionally independent signals; public signals; alphabet size; total correlation.
+
+\noindent\textbf{JEL codes:} C72, D82, D83.
+
+\section{Introduction}
+In a persuasion problem with strategic complementarities, a designer may want to induce adoption without assuming that players coordinate on a favorable equilibrium. We ask whether a sequence of conditionally independent private experiments can be replaced by another independent experiment attaining its limiting outcome. Finiteness of the underlying game does not guarantee this, even with two players and two payoff states.
+
+The examples reverse which player benefits directly from adoption across the two states. A message that encourages one player's adoption carries different incentives in the other state. With independent messages, one can track adoption from the bottom of the game by accumulating activating labels. Each label advances one player's activation path. The limiting outcome instead requires both activation paths to advance at the same time. This statement is about the designer's space of experiments: it is not a claim that any of the induced Bayesian games lack a least equilibrium.
+
+We obtain a sharp quantitative bound. In an open two-player family, each player's alphabet must grow as \(\varepsilon^{-1/2}\) to get within \(\varepsilon\) of the target; the construction achieves this rate for both players at once. Among games with globally opposite favorable states where both initially prefer the low action, the condition is sharp: on the other side, three labels per player suffice to reproduce every finite design. In a rational example both the game and target can be written using small fractions. The target law of actions is itself independent conditional on the state. It is independence of the \emph{messages} that fails at exact implementation. Correlated messages attain the target, and the infimum of their conditional total correlation is zero but unattained. Under a fixed label cap the least achievable dependence is bounded away from zero, with a different rate from either the seed's informative bits or its entropy. The upper construction achieves all three orders with a binary hidden seed. The three-player example replaces the two-player invariant by a short-horizon comparison for a smooth control system. It shows how the mechanism can persist without a two-dimensional integration identity.
+
+The fixed-outcome comparison and the design problem are distinct. A single public bit can implement the same short-horizon target that independent private signals alone cannot reach, when private draws need only be independent conditional on the announcement and the state. For a designer who maximizes the strictly increasing payoff of Section~\ref{sec:designer-value}, however, free public signals with independent private draws still leave a strictly positive gap to unrestricted correlated draws. In that rational game the supremal values with independent, public-plus-independent and correlated signals are \(7/5\), a value \(W_{\rm pub}\) with \(1.40434901<W_{\rm pub}\le29/20-1/3000\), and \(29/20\). Each is unattained. For the independent and correlated values the private label requirements are sharp, of order \(\varepsilon^{-1/2}\) and \(\log(1/\varepsilon)\). Under a reduction to designs with one tight hold (Claim~R in Section~\ref{sec:pub-disclosure}), which we support by an outline but do not prove, an interval computation in exact integer arithmetic also gives \(W_{\rm pub}<1.40434902\), and order \(\varepsilon^{-1/2}\) labels per player suffice for the public value.
+
+\paragraph{Related work.}
+Morris, Oyama and Takahashi \cite{MOT} characterize implementation in the smallest equilibrium with unrestricted information structures by sequential obedience. They already note that the set of outcomes implementable in the smallest equilibrium is not closed in general, describe its closure by weak sequential obedience, and, in a two-player investment game, compare a public-signal value of \(9/7\) with a private-signal value of \(3/2\) (their Supplement~B.1); there the optimal values are approached but not attained. Their characterization assumes a dominance state, which the games below do not have: in each state only one actor has adoption as a dominant action. Our point is different. Here the target is reached exactly by correlated private signals, and only the restriction to conditionally independent signals fails to reach it. What is new is this source of non-closedness, the rates and prices that measure it (Theorems~\ref{thm:two-player-mixed} and~\ref{thm:exact-correlation-rate}), the repair by one public bit (Proposition~\ref{prop:public-bit}), and the strict ordering of the three designer values (Theorem~\ref{thm:designer-value}). Mathevet, Perego and Taneva \cite{MPT} formulate information design under adversarial equilibrium selection, and Taneva \cite{Taneva} studies information design with designer-preferred selection. Li, Song and Zhao \cite{LSZ} give a regime-change model in which the adversarial optimum is the limit of finite-signal designs and public signals are strictly suboptimal; Inostroza and Pavan \cite{IP} study public design under adversarial coordination.
+
+Companion texts study the number \cite{AtRate,AtFinite,AtCapacity}, the entropy \cite{AtExpected} and the dependence \cite{AtCorr} of private messages when arbitrary joint signals are allowed; none of them restricts the signals to be conditionally independent. The message bound of order \(1/\varepsilon\) in \cite{AtRate} is a worst-case bound in games with a dominance state; the order \(\varepsilon^{-1/2}\) below concerns one fixed target in games without one, so the two do not conflict. The logarithmic correlated requirement in Theorem~\ref{thm:designer-value} is an instance of the logarithmic regime of \cite{AtCapacity,AtRate}; what is added here is a self-contained grading argument for this game and the comparison with the product regimes. The dependence cost of Section~\ref{sec:exact-correlation-rate} is the conditional total correlation of \cite{AtCorr}, which there is charged in the unfavorable state only; here it is weighted by the prior over both states, and no public signal is free. The seed entropy and the informative seed bits of Section~\ref{sec:exact-correlation-rate} are the seed costs of \cite{AtHidden}, which there are charged in the unfavorable state as the favorable prior vanishes; here they are weighted by the prior over both states at a fixed prior and compared at a fixed alphabet cap.
+
+The role of higher-order information in coordination is familiar from Rubinstein \cite{Rubinstein}; here the limiting target is not itself implementable with independent signals. In the proof, passing from isolated activation steps to continuous shares turns the problem into one of relaxed control. We use the distinction between axis controls and an interior singular path, familiar from work on singular controls \cite{AG}, but prove the particular comparison and its quantitative implications directly.
+
+\section{Model and comparisons}
+There are finitely many players with action set \(\{0,1\}\) and a common prior on two states. A payoff difference is the gain from action 1 rather than 0. It is nondecreasing in the other players' actions; payoffs from action 0 may be normalized to zero. An experiment specifies the joint private label law given the state, with no separate public announcement. It is independent if that law is a product in each state. Unless specified otherwise, labels are finite. For the nonattainment statements we also allow standard Borel private labels, still independent conditional on the state.
+
+We evaluate the least Bayesian Nash equilibrium, obtained by starting from all players using action 0 and activating a label when its expected gain is strictly positive. At a tie it stays at 0 until it becomes strictly profitable to adopt; at the least fixed point it remains 0 if still indifferent. The measured outcome is the full conditional law of the action vector in both states. Error is the maximum of the two total variation distances; using the prior-weighted mean changes only constants in our fixed examples. The alphabet size counts all private labels of an actor, and a lower bound on an actor's labels does not impose the same bound on the other actor's labels.
+
+For the correlated comparison, total correlation in a state is the relative entropy of the joint label law from the product of its marginals, in bits. A shared mixture tag used in the construction is included in every private label and therefore counts toward dependence. The independence claim does not allow free public disclosure.
+
+\section{Two players: a sharp separation without common dominance}
+\label{sec:two-player-mixed}
+There are two equiprobable states \(G,V\). Let \(s_i\in\{0,1\}\) denote actor \(i\)'s action. Adoption gains are
+\[
+\begin{array}{c|cc}
+ &i=1&i=2\\ \hline
+G&a_1+b_1s_2&-c_2+d_2s_1\\
+V&-c_1+d_1s_2&a_2+b_2s_1
+\end{array}
+\]
+Assume all coefficients are positive, \(a_i<c_i\), \(d_i<c_i\), and \(b_1b_2>d_1d_2\). These are open restrictions on the eight primitive payoff differences. Complementarities are strict, and the actors have opposite favorable states.
+
+\begin{theorem}\label{thm:two-player-mixed}
+For every game satisfying these restrictions and every sufficiently short positive horizon, there is a target full state--action law with the following properties.
+\begin{enumerate}
+\item It is a limit of full laws induced by finite conditionally independent private signals, but it is not itself induced by any conditionally independent standard-Borel private signals.
+\item Each player's alphabet in any finite independent implementation within \(\varepsilon\) of the target (maximum of the two statewise total variation distances) has size \(\Omega(\varepsilon^{-1/2})\), and simultaneous sizes \(O(\varepsilon^{-1/2})\) suffice. Constants may depend on the game and target.
+\item Finite correlated private signals implement the target exactly. The statewise total correlations of exact implementations can approach zero simultaneously, but their prior-weighted infimum of zero is not attained.
+\end{enumerate}
+There is a rational game and a rational target with these properties. Two is the smallest number of players for an unbounded alphabet requirement with binary actions.
+\end{theorem}
+
+For each actor let \(x_i\) and \(y_i\) denote cumulative adoption mass in that actor's favorable and unfavorable states respectively. The order of the arguments is therefore reversed between the actors. Under conditional independence, a strict move of a type of player \(i\) with state masses \((dx_i,dy_i)\) requires
+\begin{equation}
+dy_i<f_i\,dx_i,\qquad
+ f_1=\frac{a_1+b_1 y_2}{c_1-d_1x_2},\quad
+ f_2=\frac{a_2+b_2 y_1}{c_2-d_2x_1}.
+\label{eq:mixed-funding}
+\end{equation}
+An actor's ratio stays constant while only its own masses move. Use \(\tau=x_1+x_2\) as time. A tight relaxed path has \(x_i'=h_i\), \(y_i'=h_if_i\), \(h_1+h_2=1,\ h_i\ge0\). For any pure weak path one can keep its \(x\) schedule and solve the tight system instead; terminal \(y\) weakly increases. This is cooperative comparison: each \(f_i\) is nondecreasing in the other's \(y\), with positive denominators. We only use small horizons, so all paths under comparison lie in one compact neighborhood of the origin and all rational fields are smooth there.
+
+Set
+\[
+X_1=c_2-d_2x_1,\quad X_2=c_1-d_1x_2,\quad
+Y_1=a_2+b_2y_1,\quad Y_2=a_1+b_1y_2,\qquad
+U=X_1Y_2,\quad V_0=X_2Y_1 .
+\]
+Here \(V_0\) denotes an auxiliary variable, not the state \(V\); subscripts \(0\) on \(X_i,Y_i,W\) below denote initial values. Put \(k_1=b_2/d_2,\ k_2=b_1/d_1\), and \(r=U(0)/V_0(0)>0\). On the pure direction for actor 1, \(dU<0\) and \(dV_0=-k_1\,dU\); on the direction for actor 2, \(dV_0<0\) and \(dU=-k_2\,dV_0\). Along their mixtures the identities below follow by linearity in the vector fields. Define
+\[
+w=\frac{1+r/k_2}{r+1/k_1}\in(1/k_2,k_1),\quad
+A=r^2w,\quad W=wU+V_0,\quad
+P=A(w-1/k_2),\quad Q=1-w/k_1 .
+\]
+Thus \(W\) increases strictly on both pure directions and \(P/Q=wr\). Writing \(C=(1+wr)^2\), \(L=P+Q<C\), one has the exact identity
+\begin{equation}
+\int (A/U+1/V_0)\,dW
+ =A(w-k_1)\log\frac{X_1}{X_{1,0}}
+ +(1-k_2w)\log\frac{X_2}{X_{2,0}}
+ +P\log\frac{Y_2}{Y_{2,0}}
+ +Q\log\frac{Y_1}{Y_{1,0}} .
+\label{eq:mixed-identity}
+\end{equation}
+For example, on actor 1's direction \(dW=(w-k_1)dU\) and \(dU/U=d\log X_1\), \(dV_0/V_0=d\log Y_1\); the second direction is analogous. Pointwise,
+\[
+(A/U+1/V_0)W=C+\frac{w(U-rV_0)^2}{UV_0}.
+\]
+The weighted logarithmic inequality for the terminal \(Y\) terms, using \(P/Q=wU(0)/V_0(0)\), is
+\[
+P\log\frac{Y_2}{Y_{2,0}}+Q\log\frac{Y_1}{Y_{1,0}}
+\le L\log\frac{W}{W(0)}
+-P\log\frac{X_1}{X_{1,0}}-Q\log\frac{X_2}{X_{2,0}} .
+\]
+It is Jensen's inequality applied to \(U/U(0)\) and \(V_0/V_0(0)\); equality holds at \(U/V_0=r\). Equation~\eqref{eq:mixed-identity} therefore implies
+\begin{equation}
+(C-L)\log\frac{W_f}{W(0)}+\mathcal E
+\le \big[A(w-k_1)-P\big]\log\frac{X_{1,f}}{X_{1,0}}
++\big[1-k_2w-Q\big]\log\frac{X_{2,f}}{X_{2,0}},
+\quad
+\mathcal E=\int\frac{w(U-rV_0)^2}{UV_0W}\,dW .
+\label{eq:mixed-energy}
+\end{equation}
+The relaxed vector field with
+\[
+h_1^*=\frac{(b_1+rd_1)Y_1}{(d_2+rb_2)Y_2+(b_1+rd_1)Y_1},
+\qquad h_2^*=1-h_1^*
+\]
+keeps \(U=rV_0\) and is strictly interior. Indeed the two directional derivatives of \(U-rV_0\) are \(-(d_2+rb_2)Y_2\) per unit \(x_1\) and \(+(b_1+rd_1)Y_1\) per unit \(x_2\). Smoothness gives a short path from the origin. Its terminal masses define the target, using independent Bernoulli adoption in each state. Both inequalities in~\eqref{eq:mixed-energy} are equalities on that path. At the same terminal \(x\), no tight pure path can weakly dominate both target \(y_i\): doing so makes \(W_f\) at least the reference value, forcing \(\mathcal E=0\). This would require \(U=rV_0\) throughout, impossible on any positive-duration pure block.
+
+This reasoning covers standard-Borel private signals, not only bounded alphabets. With binary actions the least best-response iteration uses strict upgrades; its countable increasing union is already a fixed point by dominated convergence and strictly positive gain whenever an upgrade is needed. Serialize each stage by actor. The types of one actor in its stage have a common fixed opponent adoption vector, and their state masses aggregate to one weak axis segment in~\eqref{eq:mixed-funding}. A nonzero high batch needs positive favorable mass since its unfavorable cost is uniformly positive. The resulting countable segments are pure almost everywhere under the \(\tau\) clock. Tightening such a path would contradict~\eqref{eq:mixed-energy}. A bounded alphabet approaching the target would likewise have a subsequence with fixed active labels and fixed order; compactness of its state masses gives a finite weak pure path to the target, which the same argument excludes. With one binary actor there is no such phenomenon: pool labels by adopted action, preserving both strict high and weak low inequalities and the full law with at most two labels.
+
+\subsection{Sharp approximation rate}
+Each conditional marginal error is at most the target error. If a product design has error at most \(\varepsilon\), tighten its path while preserving its terminal \(x\). Its tightened \(y_i\) are at least \(y_i^*-\varepsilon\). Since \(W=wX_1Y_2+X_2Y_1\) is increasing in \(y\) and the terminal \(X_i\) differ from the reference by \(O(\varepsilon)\), its \(W_f\) is at least \(W_f^*-O(\varepsilon)\). Subtract the reference equality in~\eqref{eq:mixed-energy}. Positivity of \(C-L\) and local Lipschitz continuity give \(\mathcal E=O(\varepsilon)\). On the compact short-path region \(W'\) is bounded below by a strictly positive constant for all relaxed controls, and \(UV_0W\) is bounded above. Thus
+\[
+\int (U-rV_0)^2\,d\tau=O(\varepsilon).
+\]
+On a pure block \(I\) of length \(\ell\), the derivative of \(D=U-rV_0\) has constant sign and magnitude at least a fixed \(d_0>0\). Hence
+\[
+\int_I D^2\,d\tau\ \ge\ \frac{1}{2\ell}\int_I\int_I
+  |D(t)-D(s)|^2\,ds\,dt\ \ge\ \frac{d_0^2\ell^3}{12}.
+\]
+Apply this inequality to the blocks of just one actor. Their total length is \(x_i=x_i^*+O(\varepsilon)\), bounded away from zero for the fixed target. If there are at most \(K_i\) labels for that actor, the sum of the cubes is at least \(x_i^3/K_i^2\). This proves the lower bound for \emph{each} alphabet.
+
+For the upper bound, split the reference horizon into \(m\) equally long cells. In each cell use the exact two \(x\)-increments \(\Delta_1,\Delta_2\) integrated from \(h^*\), but apply the respective pure tight flows in the order
+\[
+  1\text{ for }\Delta_1/2,\qquad 2\text{ for }\Delta_2,\qquad
+  1\text{ for }\Delta_1/2 .
+\]
+The reference \(x\)-increments are unchanged. The controls on the reference path are smooth in time. On a cell of length \(s\), their time-ordered second-order integrals differ from those of the constant cell averages by \(O(s^3)\) (each control differs from its cell average by \(O(s)\)). The displayed palindromic composition agrees through second order with the flow at those constant averages, by multiplying the second-order Taylor expansions of the three smooth flows. It has local error \(O(s^3)\), hence global error \(O(m^{-2})\) by the uniform Lipschitz bound and discrete Gronwall. Multiplying the funding conversion \(f_i\) by \(1-1/(m^2+1)\) on every nonempty block adds only \(O(m^{-2})\) by smooth continuous dependence, while making every scheduled high label strictly profitable. (The program \texttt{check\_rational\_charts.py} uses the smaller discount \(1-1/(10^4m^2)\); any discount \(1-\Theta(m^{-2})\) gives the same order.) Pool the residual state masses in one low label per actor. Its signed gain is strictly negative near the origin because \(a_i-c_i<0\); it remains low at all earlier stages by complementarity. These are genuine finite product designs with \(O(m)\) labels and error \(O(m^{-2})\).
+
+\paragraph{Remark (message entropy).}
+The same argument bounds message entropy, the cost studied for arbitrary joint signals in \cite{AtExpected}, which is distinct from hidden seed entropy. For each actor, the sum of cubed favorable-state high label masses is \(O(\varepsilon)\), and unfavorable-state high label masses are at most a constant times their favorable-state masses. Conditional on high, both laws therefore have R\'enyi entropy of order 3 at least \(\frac12\log_2(1/\varepsilon)-O(1)\), which also lower-bounds Shannon entropy. The palindromic construction has one low label and at most \(O(\varepsilon^{-1/2})\) high labels, giving a matching upper bound. As a result, the minimum statewise Shannon entropy has leading coefficient one half of that actor's target adoption probability, attained simultaneously for the two actors and two states.
+
+\subsection{Correlated attainability and the unattained zero}
+To construct a strict ordered lottery, first use the reference continuous time distributions as accounting devices, independently in each state: assign the reference favorable and unfavorable adoption masses to their reference times, and put residual masses at the low action. The induced probabilities of the two orders of joint adoption are strictly positive in each state at a positive short horizon. The weighted ordered gain of each actor, over its high types, is zero by tight funding at every reference time. In \(G\), transfer \(\Delta_G>0\) of joint-adoption mass from order \(1\to2\) to order \(2\to1\); the gain changes for actors 1 and 2 are \((b_1,-d_2)\Delta_G\). In \(V\), transfer \(\Delta_V>0\) in the reverse direction, giving changes \((-d_1,b_2)\Delta_V\). Choose their ratio strictly between \(d_2/b_2\) and \(b_1/d_1\) and their absolute sizes sufficiently small. Both actors' combined ordered gains are now strictly positive; the statewise final action laws are unchanged. Pooled low obedience is strict, and each actor is reachable through its singleton adoption atom in its favorable state. A finite correlated exact design follows by the uniform rank shifts and favorable-singleton repairs described in Section~\ref{sec:mixed-three}; that construction uses only strict ordered totals, strictly obedient pooled lows, and a favorable singleton for each actor.
+
+Section~\ref{sec:exact-correlation-rate} constructs exact designs whose conditional dependence goes to zero and identifies its sharp rate at a fixed alphabet cap. An exact design cannot have zero total correlation in both states, since that would be a conditionally independent implementation.
+
+\subsection{A rational fixture and three-label exact design}
+Take \(a_1=a_2=3/10\), \(b_1=b_2=1/2\), \(c_1=c_2=1\), and \(d_1=d_2=1/4\). The reference is symmetric, \(x_1=x_2=x\), and
+\[
+  a+\beta y=a(1-\eta x)^{-2},
+  \qquad a=3/10,\quad\beta=1/2,\quad\eta=1/4.
+\]
+At \(x=1/100\), this gives the rational target \(y=799/265335\). Because \eqref{eq:mixed-identity} is an exact identity wherever \(X_i,Y_i>0\), the horizon restriction in Theorem~\ref{thm:two-player-mixed} is used only to keep the interior path inside \([0,1]^4\), to keep pooled low labels strictly inactive, and for the constants. In the fixture \(h^*\equiv1/2\), \(X_i\ge3/4\), and both requirements hold at \(x=1/100\), so this horizon is admissible. To see exact correlated implementation with three labels explicitly, let \(q=xy\) and \(M=ax+\beta q-y=1/265335>0\). In each state write \(f,c\) for its favorable and costly actor. All both-high mass \(q\) receives ranks \((2,1)\) for \((f,c)\). Split only-\(c\) mass equally between ranks \(1,2\), with each share \(h=(y-q)/2\). Split only-\(f\) mass into
+\[
+g_1=(h+q+M/2)/a,\qquad g_2=x-q-g_1.
+\]
+Both shares are positive. Absent actors receive a separate pooled low label. Rank 1 then rank 2 is a strict order: before the common prior factor \(1/2\), the gain numerators are \(ag_1-h-q=M/2\) and \(ag_2+(a+\beta)q-h=M/2\) for each actor. Same-rank high labels never co-occur in a realized state. The pooled low numerator is \(a(1-x)+\beta(y-q)-(1-y)+\eta(x-q)<0\). The three-label chart implements exactly the prescribed rational full law.
+
+\section{The opposite-role threshold is sharp}
+\label{sec:product-subcritical}
+
+Continue with globally opposite roles as in Section~\ref{sec:two-player-mixed}, but suppose \(b_1b_2\le d_1d_2\). For this result, \(a_i>0\), \(c_i>d_i\ge0\), and \(b_i\ge0\) suffice. Unequal positive priors can be absorbed into each actor's favorable-state coefficients, multiplying \(a_i,b_i\) by the actor's favorable-to-costly prior odds; the two odds are reciprocal, so the product inequality is unchanged.
+
+\begin{theorem}[Uniform cap on the other side of the threshold]
+\label{thm:subcritical-cap}
+Every law implemented by a finite conditionally independent experiment in this class is implemented by one with at most three private labels per player. The same cap therefore suffices to approach every limiting attainable law. It need not attain every limit exactly.
+\end{theorem}
+
+\begin{proof}
+First take positive slopes. Use \(X_i,Y_i,U,V_0\) from Section~\ref{sec:two-player-mixed}, and source time \(ds_i=-d\log X_i\). In an actor 1 block, \(dU=-U\,ds_1\), \(dV_0=v_1 U\,ds_1\), with \(0\le v_1<k_1=b_2/d_2\) by strict funding. Actor 2 transposes the two variables, with cap \(k_2=b_1/d_1\). Multiply \(U\) by \(\sqrt{k_1/k_2}\), making both conversion caps \(k=\sqrt{k_1k_2}\le1\). Denote the rescaled variable again by \(U\), and set \(S=U+V_0\), \(z=U/S\). An actor 1 block decreases \(z\), and an actor 2 block increases it, for every permissible conversion.
+
+The source time per unit of downward ratio movement is
+\[
+ a(z,v)=\frac{1}{z(1-(1-v)z)},
+\]
+and its loss in \(\log S\) per unit is \(a(z,v)-1/z\). The upward counterparts are \(b(z,v)=1/[(1-z)(1-(1-v)(1-z))]\) and \(b(z,v)-1/(1-z)\). These follow by differentiating \(z=U/S\) and \(\log S\). The maximum source density, at zero conversion, is \(C(z)=1/[z(1-z)]\) in both directions. The two minimum source densities, divided by \(C(z)\), are
+\[
+ A(z)=\frac{1-z}{1-(1-k)z},\qquad
+ B(z)=\frac{z}{k+(1-k)z}.
+\]
+Here \(A\) strictly decreases with \(z\), and \(B=(1-A)/(1-(1-k^2)A)\) is concave as a function of \(A\), affine at equality.
+
+At almost every ratio level, the original pure path makes the one necessary crossing between its initial and final levels, if any, and then a number of pairs of opposite crossings. Let \([l,r]\) be the range visited. Start a new three-leg path visiting \(l\) and then \(r\) if the final ratio is above the initial level, and \(r\) and then \(l\) otherwise. This uses no more crossings in either direction at any level than did the old path. Its unused pairs have some finite \(C\)-mass \(M\) and some \(A\)-moment with respect to that mass. Move all this mass to outward extensions of the left and right extremes. Any split of \(M\) is possible because the \(C\)-integral diverges toward each endpoint 0 and 1. At the all-left split the new \(A\)-moment is at least the old one, and at the all-right split it is at most the old one. Continuity supplies a split matching that moment.
+
+The minimum downward source is therefore unchanged, and the minimum upward source does not increase: the secant line through the old extreme \(A\)-values is below the concave \(B\) inside their interval and above \(B\) outside it. The moved mass and its \(A\)-moment are unchanged. Both maximum sources are unchanged, since they depend only on the endpoint crossing and total \(C\)-mass of the paired crossings. Choose one constant conversion on all legs of each direction to fit that actor's original source total, by continuity between its minimum and maximum. In a used direction the original source was strictly above its minimum, and the new minimum is no greater, so the fitted conversion is strict. A constant path needs no moves.
+
+The new path has the original initial and final ratios and source totals. It also has the same final \(S\), since its log change is
+\[
+ -(s_1+s_2)+\int_{\rm down}\frac{|dz|}{z}
+                 +\int_{\rm up}\frac{dz}{1-z},
+\]
+and the last two terms depend only on the base crossings and the \(C\)-mass of paired crossings. Thus the terminal \(x_i,y_i\) are all unchanged. Each of the at most three legs can be implemented as one label for its moving actor: the opposing funding ratio is fixed on the leg, so integrating its strict local inequality gives strict funding of the aggregate label. At most two high labels per actor, plus one pooled low label, suffice. Terminal low incentives are unchanged because conditional marginals and low mass are unchanged.
+
+If a slope vanishes, work first in an arbitrarily nearby strictly harder game with positive slopes. Increase each zero costly-state slope and its cost intercept by \(\delta\), and increase each zero favorable-state slope by \(\delta^3\) while lowering its intercept by \(\delta^3\). For small \(\delta>0\), the slopes are positive and the threshold inequality persists (if a costly-state slope was zero, the original inequality required a zero favorable-state slope). A given finite strict high order remains strict for small enough \(\delta\). Compress its high endpoints there, then the new highs are strict in the original game, whose pooled lows remain obedient. Compress each member of an approximating sequence to obtain the limiting conclusion.
+\end{proof}
+
+
+Three labels are sometimes necessary. For example, choose positive subcritical slopes and \(a_i<c_i\), and fix small equal favorable masses. Use three blocks, with player 1 taking the first half of her favorable mass, player 2 taking all of hers, then player 1 taking the rest. With tight funding, each actor's costly-state mass is strictly greater than her favorable-state mass times her initial ratio \(f_i(0)\). This persists after a sufficiently small strict discount, and the pooled lows remain strict. With only two labels per player, each player must have one low label, so each has at most one high label. The first high label could not exceed its initial funding ratio. Thus this full law cannot be implemented with two labels per player.
+
+\section{The exact price of a bounded alphabet}
+\label{sec:exact-correlation-rate}
+The same fixed target gives different rates for the dependence seen in the messages and the entropy of a hidden device that produces that dependence. For an experiment let \(T_i\) be player \(i\)'s private label. A discrete seed \(Z\) means that the labels are independent conditional on the payoff state and \(Z\); the seed is not itself observed. We charge prior-weighted conditional entropy of the seed and prior-weighted statewise total correlation of the private labels. There is no free public announcement.
+
+\begin{theorem}[Exact outcome at a fixed alphabet]\label{thm:exact-correlation-rate}
+Fix a sufficiently short positive reference path and its target from Theorem~\ref{thm:two-player-mixed}. When each player has at most \(K\) labels, with \(K\ge K_0\) for a constant \(K_0\) depending on the target, the infimum of observed total correlation over exact implementations is \(\Theta(K^{-4})\). The infimum of hidden seed entropy over exact implementations is \(\Theta(K^{-2}\log K)\), and the infimum of informative seed cost \(I(Z;T_1,T_2\mid\theta)\) is \(\Theta(K^{-2})\). A binary seed with the same distribution in both states suffices for the upper bound, and one seed value never suffices. The rational game and target above admit rational choices of the implementation probabilities.
+\end{theorem}
+
+\begin{proof}
+\noindent\textbf{Lower bound from the independent budgets.}
+Serialize the actual strict activations of a correlated experiment with the exact target. Denote its statewise label laws by \(P_\theta\) and their products of marginals by \(Q_\theta\), and write \(v_\theta=\TV(P_\theta,Q_\theta)\). At each activated type buy favorable and unfavorable masses \(dx_i,dy_i\) as in \eqref{eq:mixed-funding}. The ordering is the actual one; we do not suppose that it is an activation order under \(Q_\theta\). An active type with positive mass has \(dx_i>0\), since an unfavorable-only type faces a strictly negative realized gain. Put
+\[
+ e_{i,t}=(dy_i-f_i dx_i)_+,\qquad E=\sum_{i,t}e_{i,t}.
+\]
+The actual type numerator is strictly positive. Under the product law, its negative part is exactly \((c_i-d_i x_j)e_{i,t}\), using unnormalized numerators with the common prior factor omitted. The denominator is bounded below. For each actor the own-label events are disjoint, and the gains are bounded. Summing the absolute numerator changes from \(Q_\theta\) to \(P_\theta\) therefore gives \(E\le C(v_G+v_V)\).
+
+Spread each type's masses linearly through its own pure interval of length \(dx_i\). Let \(z_i\) be the tight pure trajectory with this same favorable-state schedule. In total favorable time \(\tau\), the actual \(y_i\) satisfies
+\[
+ y_i'\le h_i f_i(x,y)+e_i(\tau),
+ \qquad
+ z_i'=h_i f_i(x,z),\qquad
+ \int\sum_i e_i(\tau)\,d\tau=E.
+\]
+The fields are cooperative and uniformly Lipschitz on the short horizon. Applying the differential inequality to the positive parts of \(y_i-z_i\) yields \(\sum_i(y_i-z_i)_+\le C E\). This comparison uses the integrated error, not a pointwise bound on the actual \(dy_i/dx_i\).
+
+The terminal \(x\)'s are the reference \(x\)'s, and the actual \(y\)'s are the reference \(y\)'s. Hence the tight path has \(W_f\ge W_f^*-CE\), where a star denotes the reference terminal value. By \eqref{eq:mixed-energy} and its equality on the reference, its energy is at most \(CE\) (for large \(E\) the required lower bound is immediate). On a tight pure interval of length \(\ell\), \(U-rV_0\) has a signed slope bounded away from zero and \(W\) increases at a rate bounded away from zero. Thus the energy cost of the interval is at least \(c\ell^3\). Each player's favorable masses sum to the fixed \(x_i^*\) and it has at most \(K\) intervals, so the energy is at least \(cK^{-2}\). We obtain \(v_G+v_V\ge cK^{-2}\), and Pinsker's inequality gives the asserted \(K^{-4}\) lower bound.
+
+\noindent\textbf{Upper bound using four groups of existing labels.}
+Take \(M\) cells in the palindromic approximation above, with exact reference terminal favorable masses. Discount all its funding conversions by \(1-D/M^2\), for a sufficiently large fixed \(D\). This puts both terminal unfavorable masses strictly below target by \(O(M^{-2})\): relative to the tight palindromic path, cooperative comparison gives a loss at least \(D x_i^*\inf f_i/M^2\), and the tight approximation error is \(O(M^{-2})\).
+
+Choose four chronological groups of high labels \(J_1<I_2<I_1<J_2\), in disjoint fixed interior time intervals, where \(I_i,J_i\) belong to actor \(i\). Each has favorable mass bounded below. Let \(\omega_{I_i}\) and \(\omega_{J_i}\) be their favorable masses normalized on the group. Restore player \(i\)'s missing unfavorable mass only on \(I_i\), in proportions \(\omega_{I_i}\). This preserves all favorable masses and makes the final unfavorable masses exact. All product-budget rows outside \(I_i\) remain strict: earlier rival unfavorable masses have only increased, so favorable gains only increase and unfavorable costs are unchanged. Each row in \(I_i\) has deficit at most \(C M^{-2}\omega_{I_i}(t)\).
+
+Let \(m_i^\theta\) be the resulting statewise type marginals, and \(s_i=\omega_{I_i}-\omega_{J_i}\). Replace their products by
+\[
+ P_G=m_1^G\otimes m_2^G+\Delta_G s_1\otimes s_2,\qquad
+ P_V=m_1^V\otimes m_2^V-\Delta_V s_1\otimes s_2 .
+\]
+The indicated chronology is important. In state \(G\), the change makes player 2 earlier at \(I_1\) and player 1 later at \(I_2\). Each buffer sees both opposing groups on the same side of its rank, so its own gain numerator is unchanged. With the reversed change in \(V\), the combined numerator increases are precisely
+\[
+ (b_1\Delta_G-d_1\Delta_V)\omega_{I_1},\qquad
+ (b_2\Delta_V-d_2\Delta_G)\omega_{I_2}.
+\]
+Choose \(d_2/b_2<\Delta_V/\Delta_G<b_1/d_1\), and take both amplitudes of order \(M^{-2}\) with a large enough constant. Every intended high label then activates strictly in order. The update preserves each type marginal and, being supported on high--high types with zero total, preserves the full target action law. Low-label rows are unchanged and obey their strict final inequalities. Monotonicity ensures that the least equilibrium activates every scheduled high type and, since the prescribed final profile is a fixed point, no low type.
+
+Each relevant state's type mass is at least a positive constant times that type's favorable mass, and each group has positive total favorable mass. Hence the ratios \(\lvert s_i(t)\rvert/m_i^\theta(t)\) are uniformly bounded. The relative change of each cell is \(O(M^{-2})\), ensuring nonnegativity for large \(M\). Relative entropy to the unchanged product marginals is bounded by the chi-squared divergence, of order \(M^{-4}\) in each state. Taking \(2M+1\le K\) with \(M\) proportional to \(K\) proves the matching upper bound.
+
+\noindent\textbf{Hidden seed.}
+A modal seed atom of conditional mass \(1-q_\theta\) gives a product component within TV \(q_\theta\) of the observed law. Its product marginals are within \(2q_\theta\) of the product of observed marginals. Thus \(v_\theta\le3q_\theta\), and at least one state has \(q_\theta\ge cK^{-2}\). If that state's modal atom has mass at least \(1/2\), binary entropy lower-bounds the seed entropy and gives order \(K^{-2}\log K\); otherwise the entropy is at least one bit.
+
+For the upper bound choose a common binary seed of rare probability \(q=O(M^{-2})\). Conditional product marginals in state \(\theta\) are
+\[
+ m_i^\theta+(1-q)\kappa_i^\theta s_i \quad (Z=1),\qquad
+ m_i^\theta-q\kappa_i^\theta s_i \quad (Z=0).
+\]
+They produce the rank-one update \(q(1-q)\kappa_1^\theta\kappa_2^\theta s_1\otimes s_2\). Choose a fixed small positive \(\kappa_1^\theta\), and match the signed amplitude by \(\kappa_2^\theta\); the constant in \(q\) ensures that these marginals stay nonnegative in both states. The entropy is \(h_2(q)=O(M^{-2}\log M)\).
+
+For the informative cost, the difference from the product of the observed marginals is the seed average of \((P_1^Z-m_1)\otimes(P_2^Z-m_2)\). Its variation is at most \(2\E[\TV(P_1^Z,m_1)\TV(P_2^Z,m_2)]\), hence at most \(\E[\TV(P_1^Z,m_1)^2+\TV(P_2^Z,m_2)^2]\). Pinsker's inequality and data processing bound this by a constant times \(I(Z;T_1,T_2\mid\theta)\), giving the lower bound. Write \(Q=m_1\otimes m_2\) and \(P^z\) for the conditional product component in that state. Then \(I(Z;T_1,T_2)\le\sum_z\Pr(z)D(P^z\|Q)\), since the difference is \(D(P\|Q)\ge0\). Bound each component's marginal relative entropies by their chi-squared divergences; up to log units this gives
+\[
+ q(1-q)\sum_i (\kappa_i^\theta)^2\sum_t s_i(t)^2/m_i^\theta(t)=O(q).
+\]
+All finite steps are rational for the rational symmetric reference and rational choices of the amplitudes and \(q\).
+\end{proof}
+
+\section{A public bit repairs the short singular targets}
+\label{sec:opposed-public-bit}
+
+The independence results above rule out a public announcement. The conclusion changes if private labels need only be independent conditional on the state and on a public disclosure.
+
+\begin{proposition}\label{prop:public-bit}
+In the supercritical two-player family, every sufficiently short interior singular-path target from Theorem~\ref{thm:two-player-mixed} has an exact least-equilibrium implementation with two public values and at most three private labels per player in each public branch.
+\end{proposition}
+
+\begin{proof}
+Write \(T=x_1+x_2\) for the reference horizon and \(\alpha_i=a_i/c_i\). Choose \(p>1/2\) sufficiently close to \(1/2\) and set \(q=1-p\). Use equally likely public values with \(G\) posteriors \(p\) and \(q\). This is Bayes plausible at the prior \(1/2\). In both branches keep each player's favorable-state terminal mass \(x_i\) equal to the target. For a branch of odds \(R\), let \(I_i=\int x_j\,dx_i\), with \(j\ne i\). Set
+\[
+A_i=\frac{b_i a_j}{c_i c_j},\qquad D_i=\frac{a_i d_i}{c_i^2}.
+\]
+Integrating the tight axis equations in the branch gives
+\[
+ y_1=R\alpha_1x_1+(A_1+R D_1)I_1+O(T^3),\qquad
+ y_2=R^{-1}\alpha_2x_2+(A_2+R^{-1}D_2)I_2+O(T^3).
+\]
+For example \(y_2=R^{-1}\alpha_2x_2+O(T^2)\) uniformly along a path, and substitution in \(R(a_1+b_1y_2)/(c_1-d_1x_2)\) gives the first expansion. The second follows by symmetry. On the original singular path the odds are one and the time shares are smooth and interior at zero, so \(I_1=I_2=x_1x_2/2+O(T^3)\).
+
+Choose \(u,v>0\) such that
+\[
+ \frac{qA_1+pD_1}{pA_1+qD_1}<\frac vu<
+ \frac{pA_2+qD_2}{qA_2+pD_2}.
+\]
+The interval is nonempty: cross multiplication gives
+\((p^2-q^2)(A_1 A_2-D_1D_2)>0\), by supercriticality. Scale both \(u,v\) so \(u,v<1/2\). In the \(p\)-branch set \(I_1/(x_1x_2)=1/2-u\); in the \(q\)-branch set it to \(1/2+v\). To obtain either share, move that fraction of player 2's favorable mass first, then all of player 1's, then the rest of player 2's. In each branch \(I_1+I_2=x_1x_2\). The two branches have conditional weights \((q,p)\) in \(V\) and \((p,q)\) in \(G\). Thus the order-\(T\) terms in the two averaged unfavorable masses agree with the target. The displayed strict inequalities ensure that each averaged mass exceeds its target by \(\gamma_i T^2+O(T^3)\), where \(\gamma_i>0\).
+
+Now multiply each paid increment of player \(i\) by \(1-Tz_i\) relative to its tight funding ratio computed at the current discounted path. The resulting masses and the reference are analytic near \(T=0\): the reference solves a smooth analytic ODE near the origin and the finite axis charts use rational operations with nonzero denominators. The difference between each averaged mass and its target, divided by \(T^2\), extends analytically to zero and there equals \(\gamma_i-\alpha_i h_i^*(0)z_i\). In particular the derivative in \(z\) is diagonal with strictly negative entries; effects of the other discount enter only at order \(T^3\). The implicit function theorem gives positive \(z_i\) and exact target marginals for all sufficiently small positive \(T\). The discounts make all scheduled active labels strict. The residual labels are strictly low: \(a_i<c_i\) gives this at the origin for both sufficiently close posteriors, and the labels' terminal incentives vary continuously. Strict scheduled activation and terminal low incentives imply the intended least equilibrium.
+
+In each state one player's favorable terminal mass is the same in both branches. The mixture of the two branchwise product action laws is therefore itself the prescribed product action law in that state. The schedules need at most two active labels and one low label for any player in either branch.
+\end{proof}
+
+\paragraph{Exact two-label check.}
+Let \(a_i=3/10,\ c_i=1,\ b_i=1/2,\ d_i=1/4\), and take the symmetric target \(x_i=1/100,\ y_i=799/265335\). In the \(2/3\)-posterior branch move player 1 and then 2. Tight masses are \(3/500\) and \(101/66500\); reflect the chart in the \(1/3\)-posterior branch. The relevant conditional average is \(601/199500\), exceeding the target by \(11/8844500\). Multiply all four tight unfavorable masses by \(79900/79933\). The resulting high-gain numerators in odds normalization in the first branch are \(99/39966500\) and \(99/159866000\), both strictly positive; the reflected branch has the same margins. For the low labels, favorable odds are at most \(2\), favorable gains at most \(0.305\), and the remaining unfavorable mass times its cost exceeds \(0.99\), so both low rows are strict. Each branch uses one high and one low label per player. The program \texttt{check\_public\_bit.py} checks every number in this example in exact arithmetic; the general proposition rests on its proof.
+
+\section{A monotone designer payoff separates the three design classes}
+\label{sec:designer-value}
+The outcome gap also occurs in an ordinary expected-payoff problem. Use
+the symmetric rational game of Section~\ref{sec:two-player-mixed}:
+\(a=3/10\), \(b=1/2\), \(c=1\), and \(d=1/4\). In each state let
+\(s_f\) denote the action of the actor favored by that state, and let
+\(s_c\) be the other action. The designer receives
+\[
+ w(s_f,s_c)=s_f+(1-ds_f)(a+b s_c).
+\]
+This rational payoff strictly increases in each action. Its four values
+for neither, favorable only, costly only, and both are
+\(3/10,49/40,4/5,8/5\), respectively.
+
+\begin{theorem}[Designer value and alphabet requirements]
+\label{thm:designer-value}
+For this game the designer's suprema under independent private signals,
+public disclosure followed by conditionally independent private signals,
+and unrestricted correlated private signals, respectively, satisfy
+\[
+ W_{\rm ind}=\frac75<1.40434901<W_{\rm pub}\le\frac{29}{20}-\frac1{3000}
+ <W_{\rm corr}=\frac{29}{20}.
+\]
+None of the three is attained, even allowing standard Borel signals. To come
+within \(\varepsilon\) of the corresponding value, each actor requires
+\(\Theta(\varepsilon^{-1/2})\) labels with independent private signals and
+\(\Theta(\log(1/\varepsilon))\) labels with correlation; the upper bounds
+hold simultaneously for both actors. If Claim~R of
+Section~\ref{sec:pub-disclosure} holds, then also
+\(W_{\rm pub}<1.40434902\), and \(O(\varepsilon^{-1/2})\) private labels per
+actor with two public announcements come within \(\varepsilon\) of
+\(W_{\rm pub}\).
+\end{theorem}
+
+The lower bound \(W_{\rm pub}>1.40434901\) uses the interval computation of
+Section~\ref{sec:pub-value-cert}; an exact rational design in
+Section~\ref{sec:pub-disclosure} gives the weaker \(W_{\rm pub}>73/52>7/5\)
+without it. The upper bound \(29/20-1/3000\) is
+Lemma~\ref{lem:public-gap}. We do not claim a lower bound on the number of
+labels in the public regime; an outline is given at the end of
+Section~\ref{sec:pub-disclosure}.
+
+\subsection{Independent private signals}
+Use the funding coordinates \(x_i,y_i\) of~\eqref{eq:mixed-funding}
+and write \(X_i=1-dx_i\), \(Y_i=a+by_i\), \(U=X_1Y_2\),
+\(V_0=X_2Y_1\), \(S=U+V_0\), and \(D=U-V_0\).
+By conditional independence the designer receives \((x_1+x_2+S)/2\).
+The symmetric case of the control identity can be used here over the
+\emph{whole} adoption cube. In fact, set
+\[
+ \mathcal B=-\log(X_1X_2)+\tfrac13\log(UV_0/a^2)
+              -\tfrac83\log(S/(2a)).
+\]
+On a tight first-actor move, \((dU,dV_0)=(-\lambda,2\lambda)\)
+where \(\lambda=Y_2\,dx_1/4\); the second move is symmetric. Direct differentiation gives
+\[
+ d\mathcal B=\tfrac83\frac{D^2}{S(S^2-D^2)}\,dS .
+\]
+Here and below natural logs are used for flow identities. To see that
+weak payment suffices, a shortfall on the first direction subtracts a
+nonnegative amount from its tight \(dV_0\), leaving \(dU\) unchanged.
+We have \(U,V_0\in[9/40,4/5]\) everywhere, so their shares of \(S\)
+exceed \(1/8\). Thus \(\partial\mathcal B/\partial V_0
+=1/(3V_0)-8/(3S)<0\), and similarly for \(U\). A payment shortfall can
+only increase \(d\mathcal B\). In the \(x_1+x_2\) clock it follows
+that \(\mathcal B\ge c_0\int D^2\) for a fixed \(c_0>0\).
+The identity also reads
+\[
+ \mathcal B=-\log(X_1X_2)-2\log(S/(2a))
+                +\tfrac13\log(1-D^2/S^2).
+\]
+In particular \(S\le 2a\exp(-\mathcal B/2)/\sqrt{X_1X_2}
+\le (4/5)\exp(-\mathcal B/2)\).
+
+The upper payoff \(7/5\) would require \(x_1=x_2=1\) and
+\(\mathcal B=0\), hence \(D=0\) throughout. The diagonal tight
+relaxation does achieve these endpoints with \(Y_i=aX_i^{-2}\),
+giving \(y_i=7/15\). Its low labels are purely costly-state labels.
+Palindromic splitting as in Section~\ref{sec:two-player-mixed},
+with the exact favorable-state quotas and a small reduction in
+payments, approaches this payoff with loss \(O(K^{-2})\).
+There is no pure path to it: on every nonempty pure interval the
+derivative of \(D\) has fixed sign and magnitude at least \(da\),
+even if payment is weak. Countable-stage serialization therefore
+also rules out standard Borel implementation. For the quantitative
+lower bound the payoff loss controls \(\mathcal B\) by the displayed
+exponential upper bound and separately controls \(1-x_i\). The
+cubic interval estimate from Section~\ref{sec:two-player-mixed}
+applied to one actor's own stages gives loss \(\Omega(K_i^{-2})\)
+when that actor has \(K_i\) labels and \(x_i\) is near one.
+
+\subsection{Unrestricted private correlation}
+Add \(3/4\) of the summed ordered adoption gains to the designer payoff
+in each realized ordered profile. The resulting score is at most
+\(29/20\), with equality only at a favorable singleton or at both
+adopting with the costly actor first. In particular the both-adopt
+profile with the favorable actor first scores \(101/80\).
+Every acting label has positive gain at its switch, so attainment
+would require zero aggregate gain and is impossible. The same argument applies to measurable signals. The least equilibrium is the union of a countable-ordinal sequence of strict activation stages, and each type activated at a stage has strictly positive gain against the earlier stages; positive activation mass therefore has a strictly positive integrated gain. A realized profile in which both actors activate at the same stage scores \(8/5+\tfrac34(a-c)=43/40<29/20\).
+
+A strict finite ladder approaches the bound. In each state the favorable
+actor always adopts. With probability \(1-t\) this actor has label 1
+and the rival has the low label. On atom \(j\), of mass \(\alpha_j\),
+the costly actor has rank \(j\) and the favorable actor rank \(j+1\).
+Reverse roles across the two states. Take \(t<3/5\), and let
+\(\alpha_j\) be a finite geometric sequence, scaled to total mass
+\(t\), with common ratio \(\gamma<4/5\) and first term
+\(\alpha_1<(3/10)(1-t)\). These conditions are compatible:
+for \(t\) close to \(3/5\), take
+\(\gamma=4/5-(3/5-t)/2\) and truncate at a length of order
+\(\log(1/(3/5-t))\). Each rank has strict gain, since its credit
+before multiplication by the prior is
+\((4/5)\alpha_{j-1}+(3/10)(1-t)\mathbf 1_{j=1}-\alpha_j\),
+using zero for missing endpoint terms. The last rank has no outgoing
+cost; the low label remains costly. The value is \(49/40+(3/8)t\).
+
+For the lower label bound, a design with loss \(\varepsilon\) has total
+gain surplus \(O(\varepsilon)\) and mass \(O(\varepsilon)\) on
+nonmaximal score profiles. Its mass of favorable singletons is bounded
+away from zero. Regard a maximizing full-adoption profile as transferring
+one unit of gain credit from the earlier costly label to a credit of
+\(4/5\) at the later favorable label. Fix an actor \(i\) and number
+its \(K_i\) high labels chronologically, giving the \(j\)-th grade
+\(2j\). Give a rival label grade \(2j+1\) when exactly \(j\) of
+actor \(i\)'s labels precede it. All these transfers increase grade.
+Weight a node by \((5/4)^{\mathrm{grade}}\). Transfers then have
+nonnegative weighted gain and the singleton mass gives a bounded
+positive weighted contribution. Nonmaximal atoms can subtract at most
+\(O(\varepsilon)(5/4)^{2K_i+1}\), and nonnegative actual activation
+surpluses have at most that same weighted upper bound. Thus
+\(\varepsilon\ge c_1(4/5)^{2K_i+1}\), which proves the logarithmic
+lower bound independently of the other actor's alphabet.
+
+\subsection{Public disclosure with independent private labels in each branch}\label{sec:pub-disclosure}
+\paragraph{Reduction to one posterior.}
+A posterior \(p=\Pr(G)\) and its reflection \(1-p\), in two equally
+likely announcements, can reproduce either branch's value at the prior
+\(1/2\). Conversely, averaging over public branches cannot exceed the
+best branch value. Write \(r=p/(1-p)\) and use symmetry to assume
+\(p\ge1/2\). In an interior branch we may impose \(x_i=1\): split
+remaining favorable-state low mass into a label occurring only in that
+state. This label adopts, previously funded labels still adopt, and
+all other incentives weakly improve. The designer is monotone, and
+the operation adds at most one label per actor. This reduction is also
+valid for Borel schemes. Serialize activation stages, retain finitely
+many stages, and pool each retained actor-stage into one label.
+Fund each actor's remaining favorable-state mass at the end by one
+purely favorable label and leave its residual costly-state mass in
+the low label. All earlier stages remain strict, favorable adoption
+is complete, and the costly adoption masses tend to the Borel ones.
+Thus the supremum of a branch is the same with finite or Borel labels.
+The remaining payoff is
+\[
+ \frac{49}{40}+\frac38[p y_2+(1-p)y_1].
+\]
+When \(p\ge4/5\), the funding bound
+\(y_2\le16/(15r)\) and \(y_1\le1\) give
+\(p y_2+(1-p)y_1\le31/75\), too small to maximize. A degenerate
+posterior yields just the favorable singleton payoff. We can therefore
+restrict the public maximization to \(p\in[1/2,4/5]\).
+
+\begin{lemma}\label{lem:public-gap}
+Every public branch, at any posterior, has value at most
+\(29/20-1/3000\). Hence \(W_{\rm pub}\le29/20-1/3000\).
+\end{lemma}
+
+\begin{proof}
+By the reduction above it suffices to treat a finite branch design with
+posterior \(p=\Pr(G)\in[0,1]\). Number the stages of its least
+equilibrium \(t=1,2,\ldots\): at stage \(t\) every label whose gain against
+the labels active after stage \(t-1\) is strictly positive becomes active.
+Write \(x_1(t),y_1(t)\) for the probabilities in \(G\) and in \(V\) that
+actor 1's label is active after stage \(t\), and \(x_2(t),y_2(t)\) for the
+probabilities in \(V\) and in \(G\) for actor 2. Final values carry no
+argument, and \(\Delta\) denotes the increment at a stage.
+
+In a realized profile, call the gain of an adopting actor against the
+rivals active at strictly earlier stages its ordered gain, and let the
+score be the designer payoff plus \(3/4\) of the summed ordered gains. In
+each state, with \(f\) and \(c\) the favored and the costly actor, the
+score is \(3/10\) if neither adopts, \(29/20\) if only \(f\) adopts,
+\(1/20\) if only \(c\) adopts, \(29/20\) if both adopt with \(c\) at a
+strictly earlier stage, \(101/80\) if both adopt with \(f\) strictly
+earlier, and \(43/40\) if both adopt at the same stage. Hence \(29/20\)
+minus the score is at least \(23/20\) when \(f\) does not adopt, and at
+least \(3/16\) when both adopt and \(c\) is not strictly earlier. The
+expected summed ordered gain is \(\Gamma=\Gamma_1+\Gamma_2\), where
+\(\Gamma_i\) is the sum over actor \(i\)'s high labels of their gains at
+activation, each strictly positive; so \(\Gamma_1,\Gamma_2\ge0\). With
+\[
+ I_G=\sum_t x_1(t)\,\Delta y_2(t),\qquad I_V=\sum_t x_2(t)\,\Delta y_1(t),
+\]
+the branch value \(W_b\) therefore satisfies \(29/20-W_b\ge\mathcal D\), where
+\[
+ \mathcal D=\tfrac{23}{20}\bigl[p(1-x_1)+(1-p)(1-x_2)\bigr]
+ +\tfrac{3}{16}\bigl[pI_G+(1-p)I_V\bigr]+\tfrac34\Gamma .
+\]
+We show \(\mathcal D\ge1/3000\).
+
+A label of actor 2 that becomes active at stage \(t\), with probabilities
+\(P_V\) and \(P_G\) in the two states, has strictly positive gain
+\((1-p)P_V(a+by_1(t-1))-pP_G(c-dx_1(t-1))\). Since \(a+by_1\le4/5\) and
+\(c-dx_1\ge3/4\), summing over labels gives
+\begin{equation}
+ p\,y_2(t)\le\tfrac{16}{15}(1-p)\,x_2(t)\qquad\text{for every }t .
+ \label{eq:gap-funding}
+\end{equation}
+Since also \(a+by_1\ge a\) and \(c-dx_1\le1\), \(\Gamma_2\ge(1-p)ax_2-py_2\).
+For actor 1, symmetrically, \((1-p)y_1(t)\le\frac{16}{15}p\,x_1(t)\) and
+\(\Gamma_1\ge pax_1-(1-p)y_1\).
+
+If \(p\ge9/10\), then, using \(\Gamma_2\ge0\) and \(y_1\le1\),
+\[
+ \mathcal D\ge\tfrac{23}{20}p(1-x_1)+\tfrac34\bigl(\tfrac3{10}px_1-(1-p)\bigr)
+ \ge\tfrac{9}{40}p-\tfrac34(1-p)\ge\tfrac{51}{400}.
+\]
+The case \(p\le1/10\) is symmetric.
+
+Let \(1/10\le p\le9/10\) and \(\eta=1/8\). If \(x_1<\eta\) or \(x_2<\eta\),
+then \(\mathcal D\ge\frac{23}{20}\cdot\frac1{10}\cdot\frac78>\frac1{10}\).
+Otherwise let \(t_i\) be the first stage with \(x_i(t_i)\ge\eta\), and
+suppose \(t_1\le t_2\); the other case is the same with the actors and the
+states exchanged. After stage \(t_1-1\) we have \(x_2(t_1-1)<\eta\), so
+\eqref{eq:gap-funding} gives \(p\,y_2(t_1-1)<\frac{16}{15}(1-p)\eta\). At
+every later stage \(x_1(t)\ge\eta\), so the rest of \(y_2\) is at most
+\(I_G/\eta\). Since \(\frac3{16}pI_G\le\mathcal D\),
+\[
+ p\,y_2\le\tfrac{16}{15}(1-p)\eta+\tfrac{16}{3\eta}\,\mathcal D .
+\]
+On the other hand \(\frac34\Gamma_2\le\mathcal D\) and
+\(\frac{23}{20}(1-p)(1-x_2)\le\mathcal D\) give
+\[
+ p\,y_2\ge(1-p)ax_2-\tfrac43\mathcal D
+ \ge\tfrac3{10}(1-p)-\bigl(\tfrac6{23}+\tfrac43\bigr)\mathcal D .
+\]
+Combining the two bounds,
+\((1-p)\bigl(\frac3{10}-\frac{16}{15}\eta\bigr)\le
+\bigl(\frac6{23}+\frac43+\frac{16}{3\eta}\bigr)\mathcal D\). With
+\(\eta=1/8\) and \(1-p\ge1/10\) the left side is at least \(1/60\) and the
+factor on the right is \(1018/23\). Hence
+\(\mathcal D\ge23/61080>1/3000\).
+
+The value of a public design is an average of the values of its branches,
+so it is at most \(29/20-1/3000\).
+\end{proof}
+
+\paragraph{A compact formula in pure legs and a hold.}
+Use the rescaled variables
+\[
+ U=X_1(a+by_2),\qquad V_0=X_2(a+by_1)/r,\qquad z=U/(U+V_0).
+\]
+Their initial values are \((a,a/r)\); the opposite funding ratios in~\eqref{eq:mixed-funding} are multiplied by \(r\) and \(r^{-1}\), respectively. Source clocks are
+\(s_i=-\log X_i\), each with terminal quota \(s=-\log(3/4)\).
+A weak move of actor 1 has \(dU=-U\,ds_1\), \(dV_0=v_1U\,ds_1\)
+for \(0\le v_1\le2\), and actor 2 transposes them. The payoff at full
+favorable adoption is \(1+p(U_f+V_{0,f})\), and the final caps are
+\(U_f\le3/5\), \(rV_{0,f}\le3/5\).
+
+A move of actor 1 decreases \(z\); a move of actor 2 increases it.
+With the paired crossing density \(C(z)=1/[z(1-z)]\) as in
+Section~\ref{sec:product-subcritical}, the normalized source densities for
+constant conversion rates \(v_1,v_2\) are
+\[
+ A_{v_1}(z)=\frac{1-z}{1+(v_1-1)z},\qquad
+ B_{v_2}(z)=\frac{z}{1+(v_2-1)(1-z)} .
+\]
+Write \(A=A_2\), \(B=B_2\) for the tight minima. The relation
+\(B=(1-A)/(1+3A)\) is strictly convex and decreasing; its inverse
+has the same properties. The maximum normalized source density is one in
+each direction. The log increase in \(U+V_0\) is the crossing mass
+(where a downward crossing contributes \(dz/z\) in absolute value
+and an upward crossing contributes \(dz/(1-z)\)), minus both source
+totals. Thus the final ratio and scale are fixed by the two exact
+source quotas, the terminal ratio, and the mass of paired crossings.
+
+For explicit evaluation, a pure move of actor 1 for duration \(u\)
+maps \((U,V_0)\) to \((e^{-u}U,V_0+v_1(1-e^{-u})U)\); use the
+transpose for actor 2. A hold with paired mass \(J\) uses source
+\((JA_{v_1}(z_*),JB_{v_2}(z_*))\) and multiplies both components by
+\(e^{J(1-A_{v_1}(z_*)-B_{v_2}(z_*))}\). The two legs and the hold
+form a compact optimization: leg durations are at most \(s\), paired
+mass at most \(4s\) since \(A_{v_1}+B_{v_2}\ge1/2\), and ratios
+stay uniformly away from zero and one on the relevant compact positive
+box. Impose the two source quotas and the two terminal caps. Every
+candidate can be approximated by finite pure palindromes of the hold
+with exact quotas. Shrink all paid \(y\) by a small common factor to
+restore the caps after approximation and make all high labels strict:
+this lowers each required fraction but retains the positive intercept
+in its funding ratio. The low labels remain purely costly.
+
+\paragraph{The tight family and Claim R.}
+Call a branch design at odds \(r\in[1,4]\) a member of the \emph{tight
+family} if it has full favorable adoption and consists of a pure leg of one
+actor, a hold at a constant ratio, and a pure leg of one actor, with every
+move at the tight rate \(v_1=v_2=2\); either pure leg may be empty. Its value
+is the function \(F\) of Section~\ref{sec:pub-value-cert}, of two
+parameters for each of the four choices of first and last actor. Let
+\(W_{\rm tight}\) be the supremum of these values. By the approximation
+just described, every member of the family is a limit of finite strict
+designs whose values converge to its value, so
+\(W_{\rm pub}\ge W_{\rm tight}\). Section~\ref{sec:pub-value-cert} proves
+\(1.40434901<W_{\rm tight}<1.40434902\).
+
+\begin{claimR}
+Every branch design at posterior odds \(r\in[1,4]\) with full favorable
+adoption has value at most \(W_{\rm tight}\).
+\end{claimR}
+
+By the reductions above (odds at least one by symmetry, odds at most four,
+full favorable adoption, finite labels), Claim~R implies
+\(W_{\rm pub}=W_{\rm tight}<1.40434902\). We have not proved Claim~R. The
+outline below indicates why we expect it to hold. Its steps are not written
+out in full, and no statement of this paper that is made without the
+condition ``if Claim~R holds'' uses it.
+
+\paragraph{Outline of an argument for Claim R (not a proof).}
+The argument has two parts. The first compresses an arbitrary relaxed path
+into a pure leg, a hold and a pure leg, with one constant conversion rate
+per actor, preserving all terminal masses.
+To reduce an arbitrary path, remove the monotone base from its initial
+to terminal ratio and denote the remaining paired measure by \(\mu\).
+For any candidate hold level \(z_*\) in its visited interval, the
+paired excursion required to reach that level outside the base interval
+is contained in \(\mu\). Place all remaining paired mass at \(z_*\).
+At the old minimum ratio the resulting \(A\)-moment is at least the
+old moment; at the old maximum it is at most the old moment. Hence
+choose \(z_*\) matching this moment. Jensen lowers or preserves the
+\(B\)-moment of the residual (the old paired mass minus the required
+excursion). Alternatively one can preserve the \(B\)-moment and
+lower the \(A\)-moment. Both source maxima are unchanged because the
+paired mass is unchanged. Select constant conversion rates per direction
+so their source demands match the old quotas: varying a rate
+continuously between zero and two ranges from the corresponding maximum
+to the tight minimum. The new path has at most one pure leg to
+\(z_*\), a hold there, and one pure leg to the terminal ratio. The
+hold realizes the point mass by balancing the two crossing fluxes in
+relaxed play. This construction preserves both \(x_i,y_i\) endpoints.
+It also supplies a relaxed limit for every finite feasible experiment.
+
+The second part would show that rates below two cannot do better, so that
+the compressed maximizer lies in the tight family. Any optimum of the
+compact problem with a noncapped actor using \(v_i<2\) could increase that
+actor's payment while preserving all other paid increments. At most one
+actor is capped, since both costly quotas equal to one would give the
+payoff \(8/5>29/20\). Suppose a capped actor underpays and has paid
+movement on each side of some rival movement. Move a small amount of this
+actor's payment from later to earlier, preserving its endpoint. Its uniform
+underpayment gives slack, and the noncapped rival can now pay more during
+the intermediate movement. The same applies on a hold, using two separated
+subintervals. Otherwise the underpaying actor moves in one contiguous
+block. Move some of any earlier rival motion to after this block: the
+capped actor's slack still permits payment to its cap, while the rival
+gains more after the block. Hence the only remaining candidate with
+underpayment has two blocks, capped actor first, and the two facts below
+exclude it. What is missing for a proof is a complete treatment of the
+compression (in particular of paths whose conversion rates vary), the
+existence of a maximizer of the compressed relaxed problem, and a written
+proof that each exchange step stays feasible and strictly raises the
+payoff.
+
+\paragraph{Two exact facts.}
+In any two-block design at odds \(r\ge1\), actor 1 first gives
+\[
+ p y_2+(1-p)y_1\le
+ \frac{2/5+(5/3)\min\{1,3r/10\}}{1+r}\le\frac{31}{65}.
+\]
+Actor 2 first gives at most
+\([3/10+\min\{1,2r/5+1/5\}]/(1+r)\le9/20\).
+Consequently two blocks yield at most \(73/52\) in payoff. To see a
+strict rational improvement, take \(r=31/10\) and start with actor 1
+using \(dx_1=13/20\). Keep its resulting ratio \(R=U/V_0\).
+In each of ten pairs give actor 1 \(dx_1=7/200\), then choose the
+multiplicative actor-2 factor
+\((U'+2V_0')/[(R+2)V_0']\), where primed variables are just after
+the actor-1 move. It restores the ratio to \(R\). Finish actor 2's
+clock. All amounts are rational; both costly masses are below one.
+Shrink paid masses by \(999999/1000000\) to ensure strictness.
+The resulting rational payoff lies in \((1.40430,1.40431)\); mirrored to
+the prior by two public announcements, this design gives
+\(W_{\rm pub}>73/52>7/5\). Neither the decimal expansion of \(W_{\rm pub}\)
+nor the optimal posterior is claimed.
+
+\paragraph{Nonattainment.}
+After imposing \(x_i=1\) some actor has \(y_i<1\).
+In a finite strict branch we may transfer a small amount of its costly
+low probability to a strictly funded favorable high label and preserve
+strictness. In a standard Borel branch, one strict activation stage
+has a set of positive favorable measure on which the costly-to-favorable
+Radon--Nikodym ratio lies uniformly below the activation threshold.
+Transfer a little costly low mass to the restricted, normalized
+favorable law on this set; that stage still activates. Other actors'
+incentives improve by complementarity and remaining lows are purely
+costly. Thus every actual branch of an interior posterior can be strictly
+improved. Each such branch value lies strictly below the global public
+supremum (mirror its improvement to the initial prior). Degenerate
+posteriors give \(49/40\). This also rules out attainment by integrating
+over arbitrary public branches, without having to select improvements
+jointly across branches.
+
+\paragraph{The public upper rate.}
+Each of the four charts of the tight family is a continuous function on a
+compact nonempty feasible set, so \(W_{\rm tight}\) is attained by a relaxed
+member of the family. Approximate its hold by \(K\) symmetric palindromes,
+keeping the two source quotas exact, as in
+Section~\ref{sec:two-player-mixed}; this changes the terminal masses by
+\(O(K^{-2})\). Shrink payments by a factor \(1-O(K^{-2})\) to restore the
+terminal caps and make every high label strict. Reflect the branch and
+reuse the private label set. Hence \(O(\varepsilon^{-1/2})\) private
+labels per actor and two public announcements come within \(\varepsilon\)
+of \(W_{\rm tight}\), which equals \(W_{\rm pub}\) if Claim~R holds.
+
+\paragraph{Remark (public lower rate, outline only).}
+We expect each actor to need \(\Omega(\varepsilon^{-1/2})\) labels in the
+public regime as well, but we do not claim it. An argument would run as
+follows, given Claim~R and the compression of its outline. Let \(\delta\)
+be a branch's loss relative to the global public supremum. One would
+treat branches with small \(\delta\) after filling favorable labels. At
+least one actor \(i\) has \(y_i\le3/5\), by the correlated score bound.
+In the paired compression preserve the moment for the other actor, so
+the strict Jensen gap is on the minimum source required by \(i\). Let
+\(\Delta_i\) be the actual source quota minus its tight minimum in the
+compressed path. This would dominate a constant times the residual paired
+integral of \((z-z_*)^2\), and one would show \(\delta\ge c_2\Delta_i\): the required
+source is Lipschitz in \(v_i\), so \(\Delta_i\le C(2-v_i)\), and raising
+\(i\)'s paid fraction by a small fixed multiple of \(2-v_i\) improves the
+payoff by at least a constant times \(2-v_i\). Thus residual paired energy
+would be \(O(\delta)\). Assign the residual crossing multiplicity at each ratio
+to the corresponding occurrences in the original pure stages; the ratio
+moves monotonically at uniformly positive speed during each pure stage,
+and on a subset of source duration \(\ell\) its squared distance from
+\(z_*\) integrates to at least \(c_3\ell^3\). Summing the cubes over that
+actor's high labels would give \(\delta\ge c_4/(K_i+1)^2\). Three
+uniformity statements in this outline are not proved: (i) that the
+residual paired mass is bounded below along near-optimal branches, which
+needs the compressed family to be compact in a topology in which the
+payoff is continuous, so that a limit with no paired mass is a two-block
+design and falls below the rational design above; (ii) that the ratio
+interval stays uniformly away from zero and one, on which the moment curve
+\(B=(1-A)/(1+3A)\), with second derivative \(24/(1+3A)^3\ge3/8\) on
+\([0,1]\), is uniformly strongly convex; and (iii) that the occupation
+density in ratio is uniformly bounded above.
+
+\subsection{An interval enclosure of the tight-family value}
+\label{sec:pub-value-cert}
+
+We give the scalar formulas and the integer interval computation that
+enclose the value of the tight family of Section~\ref{sec:pub-disclosure}:
+\[
+  1.40434901 < W_{\rm tight} < 1.40434902 .
+\]
+Hence \(W_{\rm pub}>1.40434901\), and \(W_{\rm pub}<1.40434902\) if
+Claim~R holds. A member of the tight family is a pure leg, a tight
+constant-ratio hold, and another pure leg. Either pure leg can have length
+zero. By interchange of the states and actors it suffices to take
+posterior odds \(r=p/(1-p)\geq 1\). At \(r\geq4\), the costly adoption
+probability of actor 2 is at most \(16/(15r)\): its funding ratio along the
+path is at most \((4/5)/(3r/4)\), and its favorable quota is one.
+Thus the posterior-weighted costly adoption mass is at most
+\((31/15)/(1+r)\leq31/75\) on this tail, below that of the feasible
+witness given below. Degenerate posteriors yield value \(49/40\) and
+can also be omitted. The four ordered pairs of pure-leg actors therefore
+need to be searched only over the compact rectangle
+\[
+ (r,\alpha)\in[1,4]\times[3/4,1],
+\]
+where \(\alpha\) is the factor by which the first pure leg reduces its
+corresponding \(X_i\).
+
+Write \(a=3/10\) and \(s=-\log(3/4)\). The post-first-leg continuation
+variables and unused source times are
+\[
+ (u,v)=
+  \begin{cases}
+    (a\alpha,\ a/r+2a(1-\alpha)),&i=1,\\
+    (a+2(a/r)(1-\alpha),\ a\alpha/r),&i=2,
+  \end{cases}
+ \qquad t_k=s+\mathbf 1\{i=k\}\log\alpha .
+\]
+At this ratio define \(A=v/(2u+v)\) and \(B=u/(u+2v)\). These are
+the source times of players 1 and 2 per unit of hold mass. At tight
+transfer rates, \(1-A-B=3AB\) is the log-scale growth per unit of
+hold mass. If the final pure leg belongs to actor 2, the hold uses all
+actor 1's remaining time and has duration \(t_1/A\) in hold mass.
+Thus set \(E=(B/A)t_1-t_2\), \(\gamma=\exp E\), and
+\(H=\exp(3Bt_1)\). Then
+\[
+       U=H\bigl(u+2(1-\gamma)v\bigr),\qquad V=H\gamma v .
+\]
+For final actor 1, exchange source indices and continuation components:
+\(E=(A/B)t_2-t_1\), \(H=\exp(3At_2)\),
+\(U=H\exp(E)u\), and \(V=H(v+2(1-\exp E)u)\).
+The necessary and sufficient parameter inequalities within each of these
+charts are \(E\leq0\), \(U\leq3/5\), and \(C:=rV-3/5\leq0\).
+The payoff is \(F=1+r(U+V)/(1+r)\). Since costly masses only increase,
+checking their endpoint caps suffices. The witness
+\[
+   i=1,\qquad j=2,\qquad r=312882/100000,\qquad
+   \alpha=83111124/100000000
+\]
+satisfies all three inequalities strictly, and the integer computation checks
+\(F>1.40434901\). A relaxed feasible witness is sufficient for this lower
+bound on the supremum by the pure-palindrome approximation above.
+
+For the upper bound, the program first partitions the compact rectangle
+into a uniform \(16\times16\) grid. Interval operations are rounded
+outward to the dyadic grid of spacing \(1/Q\), with \(Q=2^{50}\). For
+\(x\in[3/4,1]\), put \(z=(1-x)/(1+x)\). The log interval uses
+\(-2\sum_{k=0}^{12}z^{2k+1}/(2k+1)\); its omitted tail is nonpositive
+and bounded in magnitude by
+\[
+     \frac{2(1/7)^{27}}{27(1-1/49)}<1/Q .
+\]
+For an endpoint exponent \(|x|\leq16\), use the degree-22 Taylor
+polynomial at \(x/16\), with absolute remainder at most
+\(3/23!<1/Q\), then square the resulting interval four times.
+Transcendental operations use monotonicity on the endpoint evaluations.
+The program guards the permitted domains and the positivity of each
+divisor. The arithmetic uses signed 128-bit intermediates for products
+of signed endpoints of magnitude below \(2^{61}\), so each product has
+magnitude below \(2^{122}\); endpoint sums and differences fit signed
+64-bit integers. Conversions and interval constructors check their
+ranges dynamically.
+
+A box is rejected if it violates a required inequality throughout, or
+if its interval upper bound for \(F\) is below \(1.40434902\).
+The same tests are performed with centered interval forms
+\(f(m)+\sum_k \partial_k f(\mathcal B)(\mathcal B_k-m_k)\),
+valid by the line-segment fundamental theorem of calculus.
+For \(C\leq0\), the centered upper bound for \(F-C/64\) is another
+valid upper bound for \(F\). The code propagates exact outward
+intervals for the first derivatives by the chain rule. A surviving
+box is bisected exactly. The certificates visit 498, 2794, 414, and
+262 boxes for \((i,j)=(1,1),(1,2),(2,1),(2,2)\), respectively,
+and no unresolved boxes remain. Compactness and the strict numerical
+inequalities give the strict upper endpoint in the displayed enclosure.
+
+The computation is given twice: \texttt{check\_integer\_intervals.cpp}, in C++ with 64-bit endpoints and signed 128-bit products, and \texttt{check\_integer\_intervals.py}, which performs the same computation line by line with Python integers and also asserts that every endpoint product stays below \(2^{122}\) in magnitude. The C++ file was not compiled for this text. The saved output was produced by the Python version; its first six lines, including the box counts above, agree exactly with the output file that came with the C++ program, and a seventh line states that the upper bound concerns the tight family.
+
+\section{A three-player law with a sharp independent-message gap}
+\label{sec:mixed-three}
+
+Consider two states \(G,V\), each of prior probability \(1/2\). Action \(1\)
+means adoption. The entries in Table~\ref{tab:mixed-payoffs} are adoption
+gains; the payoff to action \(0\) can be normalized to zero.
+Player \(1\) is the hub and \(2,3\) are twins. All gains are increasing
+in rival actions. There is no common dominance state.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|c|c}
+ & State \(G\) & State \(V\) \\ \hline
+Hub \(1\)
+ & \(-1+(a_2+a_3)/4-a_2a_3/5\)
+ & \(3/10+a_2+a_3+2a_2a_3\) \\
+Twin \(i\), other twin \(k\)
+ & \(3/10+3a_1/4+2a_k+2a_1a_k\)
+ & \(-1+a_1/50+a_k/20\)
+\end{tabular}
+\caption{A fixed three-player game with different favorable states.}
+\label{tab:mixed-payoffs}
+\end{table}
+
+\paragraph{Result.}
+In this fixed game there are conditionally product action laws \(\nu\)
+with the following properties:
+(i) \(\nu\) has an exact finite correlated implementation;
+(ii) \(\nu\) is a limit of finite conditionally independent implementations
+but is not exactly implementable even by standard Borel conditionally
+independent signals; and
+(iii) the best total variation error using at most \(K\) signals per player
+in conditionally independent implementations is
+\(\Theta(K^{-2})\). The constants may depend on the chosen law.
+Moreover, among exact correlated implementations of \(\nu\), the infima
+of conditional total correlation and conditional shared-seed entropy
+are both zero, but neither is attained.
+
+\subsection{From independent signals to a controlled path}
+
+Let \(x_i\) be the cumulative probability of player \(i\)'s activated
+types in her favorable state and \(y_i\) the corresponding probability
+in her unfavorable state. These states are \(V,G\), respectively, for
+the hub, and \(G,V\) for either twin. Conditional independence makes
+each gain against previously activated types a function of the relevant
+rival marginals. A type with probability increments
+\((dx_i,dy_i)\) strictly activates if \(dy_i<f_i\,dx_i\), where
+\begin{align}
+ f_1 &=
+ \frac{3/10+y_2+y_3+2y_2y_3}{1-(x_2+x_3)/4+x_2x_3/5},\\
+ f_i &=
+ \frac{3/10+3y_1/4+2x_k+2y_1x_k}{1-x_1/50-y_k/20},
+ \qquad \{i,k\}=\{2,3\}.
+\end{align}
+The ratios are positive, are nondecreasing in rival coordinates, and
+do not depend on the moving player's own coordinates. We use
+\(t=\sum_i x_i\) as time and write \(z=(x,y)\). The \emph{tight}
+vector fields are \(V_i=\partial_{x_i}+f_i\partial_{y_i}\).
+A finite serialized activation order gives a path on coordinate axes
+with \(dy_i\le f_i\,dx_i\). Its tight replacement, with the same
+\(x\)-schedule, has weakly larger \(y\) at all times by cooperative
+comparison. At sufficiently small endpoints the pooled low label
+strictly prefers not adopting: its unconditional adoption numerator is
+\((g_i(1-x_i)-d_i(1-y_i))/2\), where \(g_i,d_i\) are the numerator and
+denominator in \(f_i\) evaluated at the terminal rival marginals.
+This equals \(-7/20\) at the origin.
+
+We also consider relaxed tight controls \(h\) in the simplex, with
+\(\dot z=\sum_i h_i V_i(z)\). A finite sequence of pure tight segments
+need not be itself strictly implementable. Strict finite implementations
+are obtained below by decreasing the purchased \(y\)-increments.
+
+\subsection{A globally exposed short relaxed arc}
+
+We construct an interior relaxed path, starting at \(z=0\), that is the
+unique maximizer of a linear terminal objective among all tight controls
+with its terminal \(x\) fixed. Brackets use the convention
+\([A,B]=DB\,A-DA\,B\).
+
+Set \(F=V_1\) and \(J=(V_2+V_3)/2\). Start the costate at the
+twin-symmetric value \(p_y=(1,125/77,125/77)\) and set
+\(p_{x_i}=-3p_{y_i}/10\) at the origin. Then \(pV_i=0\) and
+\(p[V_i,V_j]=0\) there. Define
+\[
+ S_F=p[F,[F,J]],\qquad S_J=p[J,[F,J]],\qquad
+ u=\frac{S_J}{S_J-S_F},\qquad F_\ast=uF+(1-u)J .
+\]
+At the origin \(S_F=-447/1000\) and \(S_J=112699/616000\).
+Solve the reference equations \(\dot z^\ast=F_\ast(z^\ast)\) and
+\(\dot p=-D_zF_\ast(z^\ast)^\top p\), where the derivative in the
+adjoint holds the current control fixed. This coupled ordinary
+differential equation is smooth locally, remains twin symmetric, and
+has \(0<u<1\) for sufficiently short time. Its initial simplex control is
+\((112699,137676,137676)/388051\).
+The equation defining \(u\) keeps \(p[F,J]=0\); twin symmetry and
+antisymmetry then keep all \(p[V_i,V_j]=0\). Consequently the values
+\(pV_i\) stay equal. Fix any sufficiently small \(T>0\), and define the
+target \(\nu\) as the statewise product Bernoulli law with the marginals
+\((x^\ast(T),y^\ast(T))\) in their respective states. Every state/coalition
+atom has positive mass.
+
+\paragraph{Exact coercivity check.}
+On the sum-zero coefficient plane write
+\(X=r_1 W+r_2 Z\), \(W=V_1-(V_2+V_3)/2\), \(Z=V_2-V_3\).
+At the origin all three quadratic forms
+\(p[X,[V_i+F_\ast/2,X]]\) are positive definite. Their symmetric
+matrices in basis \(W,Z\) share the first diagonal entry
+\(1164153/1232000\); the other entry and the determinant are
+\[
+\begin{array}{c|r|r|r}
+ i & q_{12} & q_{22} & \det Q_i\\ \hline
+ 1 & 0 & 27011551191/10865428000 & 81034653573/34496000000\\
+ 2 & -30391/56000 & 3425035309/10865428000 & 28841059/8624000000\\
+ 3 & 30391/56000 & 3425035309/10865428000 & 28841059/8624000000
+\end{array}
+\]
+The programs \texttt{check\_three\_player\_origin.py} and
+\texttt{check\_sharp\_rate.py} obtain these quantities in exact arithmetic
+by two separate derivations from the displayed gain ratios, one with
+hand-coded gradients and Hessians and one with rational second-order jets. Thus, by continuity and affine dependence
+on \(h\), on a sufficiently short reference arc there is \(c_0>0\) such
+that
+\[
+ p[X,[V_h+F_\ast/2,X]]\ge c_0|r|^2,\qquad
+ V_h=\sum_i h_i V_i,\quad X=\sum_i r_i V_i,\quad \sum_i r_i=0
+\]
+for every simplex control \(h\).
+
+\paragraph{Comparison with measurable controls.}
+Take any tight competitor with \(x(T)=x^\ast(T)\). Put
+\(r=x-x^\ast\), \(X=\sum_i r_i V_i\), and pull back its state by setting
+\(z=\exp(X)\zeta\), using time-one flow notation. This has
+\(\zeta_x=x^\ast\) exactly and \(r(0)=r(T)=0\). In the following formulas
+\(\dot X\) differentiates the coefficients \(r_i\); it equals \(V_h-F_\ast\).
+Pulling back \(F_\ast+\dot X\) gives
+\(\exp(\mathrm{ad}_X)(F_\ast+\dot X)\). The parameter derivative
+of the flow subtracts
+\(\int_0^1\exp(s\,\mathrm{ad}_X)\dot X\,ds\).
+Expanding both expressions gives, at \(\zeta\),
+\[
+ \dot\zeta=F_\ast+[X,F_\ast]+\tfrac12[X,\dot X]
+ +\tfrac12[X,[X,F_\ast]]+\tfrac13[X,[X,\dot X]]
+ +O(|r|^3).
+\]
+The remainder is uniform for measurable simplex controls, since
+\(\dot X\) has bounded coefficients and all paths stay in an
+\(O(T)\)-neighborhood of the origin. With \(e=\zeta-z^\ast\),
+Gronwall gives \(|e(t)|\le C\int_0^t|r(s)|\,ds\). In
+\((p e)'\) the adjoint cancels the linear \(e\)-term and \(p\)
+annihilates both first brackets on the reference. The projected
+quadratic term is
+\[
+ -\tfrac13 p[X,[V_h+F_\ast/2,X]],
+\]
+with remaining error bounded by \(C(|r|^3+|r||e|+|e|^2)\).
+Since \(\sup|r|\le 2T\), its integral is at most
+\(C'T\int_0^T|r|^2\,dt\) for \(T\le1\) (use the Volterra bound
+on \(e\)). The endpoint flows are the identity. Reducing \(T\) if
+needed, we obtain
+\begin{equation}
+ p_y(T)\cdot(y^\ast(T)-y(T))\ \ge\
+ c\int_0^T|x(t)-x^\ast(t)|^2\,dt , \qquad c>0.
+ \label{eq:mixed-coercivity}
+\end{equation}
+This is a comparison with all admissible controls, not just controls
+close to \(h^\ast\). Equality in the terminal objective forces
+\(r=0\), hence \(h=h^\ast\) almost everywhere. The terminal \(p_y\)
+remains strictly positive.
+
+\subsection{Exact nonattainment and the sharp alphabet rate}
+
+In a standard Borel conditionally independent implementation, the
+least equilibrium is reached by the limit of countably many strict
+activation stages. Indeed, cumulative opponent marginals converge
+monotonically and each type's gain is continuous in those marginals;
+strict positivity at the limit already holds at a finite stage.
+Pool each actor's newly active types within each stage and serialize
+the actors. This produces countably many pure coordinate segments,
+with a tight replacement that weakly improves all terminal \(y_i\).
+If the implementation supplied \(\nu\), the replacement would have
+fixed \(x^\ast(T)\) and \(y\ge y^\ast(T)\). Inequality
+\eqref{eq:mixed-coercivity} and \(p_y(T)>0\) would force the strictly
+interior relaxed control, which is impossible on a countable union
+of pure segments covering \([0,T]\) up to endpoints.
+
+For the quantitative lower bound, suppose an independent implementation
+with at most \(K\) signals per actor is within total variation
+\(\varepsilon\) of \(\nu\). The six marginal errors are \(O(\varepsilon)\)
+(priors are \(1/2\)). Greedify its at most \(3K\) pure segments.
+Then multiply all durations belonging to actor \(i\) by
+\(x_i^\ast(T)/x_i\), which is positive for sufficiently small
+\(\varepsilon\). This preserves the pure word and puts the endpoint
+at exactly \(x^\ast(T)\). Telescoping Lipschitz flow compositions
+bounds the resulting endpoint change by
+\(C\sum_i|x_i-x_i^\ast(T)|=O(\varepsilon)\), independently of the
+number of segments. Therefore the left side of
+\eqref{eq:mixed-coercivity} for this normalized competitor is
+\(O(\varepsilon)\). On a pure \(i\)-segment of length \(\ell\),
+\(r_i'=1-h_i^\ast\ge\eta>0\) uniformly on the reference arc. The
+pairwise variance identity gives
+\(\int_{\mathrm{segment}} r_i^2\,dt\ge\eta^2\ell^3/12\):
+\((r_i(t)-r_i(s))^2\ge\eta^2(t-s)^2\) and subtracting the mean
+can only reduce the squared integral. For each actor \(i\), the lengths of her segments sum to \(x_i^\ast(T)>0\). Jensen's inequality within those segments gives \(\sum_{\text{actor }i}\ell^3\ge (x_i^\ast(T))^3/K_i^2\) if her alphabet has \(K_i\) labels. Therefore each player's alphabet must satisfy \(\varepsilon\ge c_i'K_i^{-2}\).
+
+For the upper bound partition \([0,T]\) into \(N\) intervals of
+length \(\Delta=T/N\). In one interval put
+\(b_i=\int h_i^\ast(t)\,dt\) and apply the palindrome of pure segments
+\[
+  V_1(b_1/2),\quad V_2(b_2/2),\quad V_3(b_3),\quad
+  V_2(b_2/2),\quad V_1(b_1/2).
+\]
+It preserves the exact \(x\)-quotas. Its first two endpoint Taylor
+terms agree with those of \(\exp(\sum b_i V_i)\) by the
+palindromic order. The time-dependent reference flow has the same
+terms to \(O(\Delta^3)\): the difference of its two time-ordered
+integrals for a pair \(i,j\) is \(O(\Delta^3)\), by Lipschitz
+continuity of \(h^\ast\). Uniform local error \(O(\Delta^3)\)
+therefore gives global error \(O(N^{-2})\). On these segments use
+\(dy_i=(1-N^{-2})f_i\,dx_i\) for \(N\ge2\); this adds only
+\(O(N^{-2})\) to the endpoint error and each nonempty high type has
+strict gain at its scheduled position. Pooled lows stay strictly low.
+Conditional independence is obtained by taking each player's own
+increments as signal masses and their product within each state.
+There are at most \(2N+1\) labels per actor, including low.
+Product-law total variation is at most the sum of the marginal
+Bernoulli errors. This proves \(\Theta(K^{-2})\), or equivalently a
+required alphabet of order \(\varepsilon^{-1/2}\).
+
+\subsection{Exact implementation with correlation, at arbitrarily small information cost}
+
+Draw independent activation times in each state from the relaxed
+cumulative \(x^\ast,y^\ast\) masses, giving intended low types time
+\(+\infty\). This gives an ordered lottery with exact adopter law
+\(\nu\). Integrated over states and time, each actor's ordered high
+gain is zero, by tight funding. Both orders within each pair-only
+coalition \(\{1,i\}\) have positive mass in both states: active times
+have strictly positive densities throughout \((0,T)\), and the
+remaining actor stays low with positive probability. In state \(G\)
+move a common small unconditional mass \(d>0\) from twin-first to
+hub-first for this pair; hub ordered gain decreases by \(d/4\) and
+twin gain increases by \(3d/4\). In state \(V\) move equal mass in
+the other order direction; hub gains \(d\) and twin loses \(d/50\).
+Do this separately for both twins. Adopter-set masses do not move,
+and each actor has strictly positive total ordered high gain.
+
+Here a finite correlated implementation of this strict ordered lottery
+can be constructed directly. For each ordered atom draw a uniform
+integer \(s\in\{1,\ldots,M\}\) and give its active actors ranks
+\(s+\text{position}\) (positions start at zero); inactive actors
+receive pooled low. At every interior rank \(n,\ldots,M\), each
+actor's signed numerator equals her strict total divided by \(M\).
+Only \(O(n)\) boundary ranks can have deficits, each \(O(1/M)\).
+Each actor has a singleton target atom in her favorable state of
+positive gain and positive mass. Before constructing the body chart,
+reserve \(O(1/M)\) unconditional mass from that atom for each possible
+boundary rank, with a large enough coefficient. Use it to give that
+actor the boundary rank while others stay low. The body totals change
+by \(O(1/M)\), and strict interior margins and strict repaired
+boundary margins hold for large \(M\). This leaves the law \(\nu\)
+exactly unchanged. Pooled low labels satisfy the strict terminal
+inequality, so the finite ordered activation is the least equilibrium.
+
+Finally let a finite exact correlated donor implement \(\nu\) by the
+preceding strict construction. Its joint type masses within each
+state/adopter-set atom can be rescaled by the ratio of nearby target
+atom mass to the original mass. All atoms are positive and there are
+finitely many strict high and low inequalities; sufficiently small
+reweighting preserves them in the same order. These donors share a
+fixed finite alphabet. For any independent law \(\nu_\delta\) within
+\(\delta\) of \(\nu\), choose \(\lambda=C\delta\) so that
+\[
+ \nu'=\frac{\nu-(1-\lambda)\nu_\delta}{\lambda}
+\]
+lies in this donor neighborhood (and has the same priors). Mix the
+independent implementation with the donor for \(\nu'\), using
+probabilities \(1-\lambda,\lambda\) in both states, and include the
+shared mixture tag in every private label. This implements exact
+\(\nu\). Its conditional total correlation is at most
+\((n-1)H_2(\lambda)+O(\lambda)\), and a hidden seed consisting of
+the tag plus the donor's realized tuple on the rare branch has
+conditional entropy at most \(H_2(\lambda)+O(\lambda)\).
+Both vanish as \(\delta\downarrow0\) with the shared tag counted,
+not free public information. Neither cost vanishes at any exact
+implementation, since zero conditional total correlation entails
+statewise independent signals, and a seed of zero conditional entropy
+under a conditional-product representation does so as well.
+
+
+\section{Scope and programs}\label{sec:scope}
+The examples rely on opposed favorable states; they do not settle the independent alphabet problem when the same state strictly favors adoption for every actor. The sharp exponents concern accuracy of the \emph{outcome law}, not deviations from equilibrium: every finite approximating experiment is evaluated at its actual least equilibrium. The comparison to correlated experiments is about exactly matching that law.
+
+{\sloppy The accompanying programs check finite instances in exact arithmetic. \texttt{check\_rational\_charts.py} rebuilds the rational target of Section~\ref{sec:two-player-mixed}, checks the three-label correlated chart by computing its least equilibrium, and builds five palindromic product designs, with \(1\) to \(16\) cells, whose total variation error falls by a factor between three and five each time the number of cells doubles. \texttt{check\_exact\_correlation.py} builds the exact correlated designs of Section~\ref{sec:exact-correlation-rate} for \(M=8,16,32\), with the four groups, the rank-one updates and the binary seed, and checks strict activation, the exact action law, and upper bounds of order \(M^{-4}\) on the dependence and of order \(M^{-2}\) on the seed costs; its relative entropy bound is in nats. \texttt{check\_public\_bit.py} checks every number of the exact two-label example of Section~\ref{sec:opposed-public-bit}. \texttt{check\_three\_player\_origin.py} and \texttt{check\_sharp\_rate.py} compute the origin data of Section~\ref{sec:mixed-three}; the second also checks the second-order integrals of the palindrome and the identity behind the bound \(c^2\ell^3/12\). \texttt{check\_integer\_intervals.py} and \texttt{check\_integer\_intervals.cpp} are the interval computation of Section~\ref{sec:pub-value-cert}. Nonattainment, the lower bounds, Claim~R and the asymptotic statements rest on the proofs, not on the programs.\par}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs, the first programs and the first draft were obtained mainly with Astra~6.2; Claude Fable~5.2 was used for the independent checks described below and for the corrections that came out of them. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:two-player-mixed}, \ref{thm:subcritical-cap} and~\ref{thm:exact-correlation-rate}, Proposition~\ref{prop:public-bit}, Lemma~\ref{lem:public-gap}, the three-player result of Section~\ref{sec:mixed-three} and the remark on message entropy are proved in the text. Theorem~\ref{thm:designer-value} is proved except for the two statements it makes under Claim~R. Claim~R is not proved: Section~\ref{sec:pub-disclosure} gives only an outline. The upper endpoint \(1.40434902\) for \(W_{\rm pub}\) and the public upper label rate are therefore conditional on it, and no lower bound on the number of labels in the public regime is claimed. The strict inequalities \(7/5<W_{\rm pub}<29/20\) do not depend on Claim~R. The computer-assisted steps are the interval computation of Section~\ref{sec:pub-value-cert}, which encloses the value of the tight family and gives \(W_{\rm pub}>1.40434901\), and the exact origin data of Section~\ref{sec:mixed-three}, which were obtained by the two programs named there. The value of the rational design at odds \(31/10\) in Section~\ref{sec:pub-disclosure} was computed in exact rational arithmetic, with its least equilibrium, by two separate programs written for the checks and not included; it is used only for the bound \(W_{\rm pub}>73/52\) and in the outline of Claim~R. Quoted and not proved here: the results of the works discussed under related work, none of which is used in a proof. Every proof was checked again, step by step, in a separate AI-assisted check. It found no mathematical error, and every explicit number it recomputed agreed exactly. It found two steps that were only outlined, both in the public regime: the reduction behind the upper endpoint of \(W_{\rm pub}\), now stated as Claim~R with every result that depends on it marked, and the public lower label rate, which is no longer claimed. The strict bound \(W_{\rm pub}<W_{\rm corr}\), which had rested on that reduction, now has the direct proof of Lemma~\ref{lem:public-gap}, which was written after that check and was then checked separately, line by line, in a final independent check; that check also tested the inequalities of the lemma in exact arithmetic on 3372 designs, and its programs are not included. The first check also led to these changes: the introduction no longer claims the public gap for every strictly increasing designer payoff; Theorem~\ref{thm:exact-correlation-rate} is stated for \(K\ge K_0\); the admissibility of the horizon in the rational fixture and the stages of activation with correlated measurable signals are written out; the results of Morris, Oyama and Takahashi on non-closedness and non-attainment are credited; and three typesetting errors were corrected. In exact arithmetic the check recomputed the rational target and its margin; the three-label correlated chart, where listing all 64 label-strategy profiles gave exactly two equilibria, the least one with the target law; the numbers of the public-bit example; the designer payoffs, the scores of Lemma~\ref{lem:public-gap} and the diagonal value \(y=7/15\); the correlated ladder, with least equilibria for \(t=1/2\), \(59/100\) and \(599/1000\) (ladders of 31, 121 and 901 ranks) and value \(49/40+3t/8\); the rational public design at odds \(31/10\), with value in \((1.40430,1.40431)\); and the three-player origin data, by a third derivation. A separate interval computation, in outward-rounded multiprecision arithmetic with its own interval differentiation, reached the same enclosure of the tight-family value. The witness path, simulated in the original coordinates with \(N\) palindromic cells and without the closed form, differed from the closed-form value by \(-6\times10^{-8}\), \(-4\times10^{-9}\) and \(-2.4\times10^{-10}\) for \(N=50\), \(200\) and \(800\). Searches over tight branch designs with up to 16 alternating blocks per actor found no value above \(1.40434902\); the best was about \(1.40433\). The energy inequality of Section~\ref{sec:two-player-mixed} held on 300 random weak paths; none of 3000 random tight pure schedules reached the rational target, and the deficit of the tight palindrome fell as \(m^{-2}\). In a subcritical game all 40 random strict designs with 3 to 10 labels were reproduced by three-label charts of the form used in the proof of Theorem~\ref{thm:subcritical-cap}. The construction of Proposition~\ref{prop:public-bit} was solved numerically in an asymmetric supercritical game for horizons \(0.08\) to \(0.01\), with every required inequality strict. For the three-player example the reference arc was integrated to \(T=0.03\); the palindromic designs had a target gap proportional to \(\int|x-x^*|^2\) and falling as \(N^{-2}\), and 200 random pure words had positive gap. The six Python programs that came with the first draft reproduced their recorded output exactly, apart from line endings; one of them checked a construction that is no longer in the text and is not included. The references with a journal DOI were checked against their Crossref records. Of Morris, Oyama and Takahashi we read the full text with its Supplement~B, and of Li, Song and Zhao the working-paper version; the descriptions of the other works were checked against their abstracts or bibliographic records. A keyword search of the web and GitHub on 11 December 2026 found no earlier work that obtains non-closedness from conditional independence of private signals, no alphabet or correlation rates of this kind, no repair by a public bit, and no strict ordering of independent, public-plus-independent and correlated values in the least equilibrium.
+
+\textbf{Limits:} Actions are binary and there are two states; apart from the three-player example there are two players. The designer values concern one rational game and one payoff. The constants in the order statements are not computed, and the short horizons of Theorems~\ref{thm:two-player-mixed} and~\ref{thm:exact-correlation-rate}, Proposition~\ref{prop:public-bit} and Section~\ref{sec:mixed-three} are not quantified; only the rational fixture is shown to be admissible, at \(x=1/100\). Claim~R is not proved. The searches and the second interval computation are consistent with it, but they cover particular families of designs, not all designs. The public lower label rate is not claimed. No program tests a lower bound, a nonattainment statement or Claim~R: the programs check the rational fixtures, finite instances of the constructions and the enclosure of the tight-family value. \texttt{check\_exact\_correlation.py} checks upper bounds only, \texttt{check\_public\_bit.py} checks the rational example, not the general proposition, and \texttt{check\_three\_player\_origin.py} and \texttt{check\_sharp\_rate.py} certify the origin data only, not the comparison at a positive horizon. The C++ program was not compiled for this text; its computation was run in the Python version. The recomputations listed above, other than the published programs, were made with separate programs that are not included. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are at \url{https://github.com/tatashbar/independent-signals-cannot-reach-the-limit}, in the folder \texttt{code}. Five are written in Python~3 with the standard library and exact rational arithmetic: \texttt{check\_rational\_charts.py} (about 3 seconds), \texttt{check\_exact\_correlation.py}, \texttt{check\_public\_bit.py}, \texttt{check\_three\_player\_origin.py} and \texttt{check\_sharp\_rate.py} (about a second each), described in Section~\ref{sec:scope}. The interval computation of Section~\ref{sec:pub-value-cert} is given twice: \texttt{check\_integer\_intervals.cpp}, in C++, which was not compiled for this text, and \texttt{check\_integer\_intervals.py} (about 40 seconds), which performs the same computation line by line with Python integers and uses no floating point. The saved output of the interval computation was produced by the Python version; its first six lines agree exactly with the output file that came with the C++ program. The file \texttt{code/README.md} gives the command of each program and what it does not check; the saved outputs are in \texttt{code/outputs}. The proofs establish the bounds; the programs check the rational fixtures, finite instances of the constructions and the enclosure of the tight-family value.\par}
+
+\begin{thebibliography}{20}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{AG} Agrachev, A. A., and R. V. Gamkrelidze (1992). Symplectic Geometry and Necessary Conditions for Optimality. \emph{Mathematics of the USSR-Sbornik} 72(1), 29--45. \href{https://doi.org/10.1070/SM1992v072n01ABEH002137}{doi:10.1070/SM1992v072n01ABEH002137}.
+\bibitem{AtExpected} Atashbar, T. (2026). Expected Communication in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25105864}{doi:10.5281/zenodo.25105864}.
+\bibitem{AtHidden} Atashbar, T. (2026). Hidden Randomness in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25108196}{doi:10.5281/zenodo.25108196}.
+\bibitem{AtRate} Atashbar, T. (2026). How Many Private Messages Does Coordination Require? A Sharp Rate for Implementation in the Smallest Equilibrium. Zenodo. \href{https://doi.org/10.5281/zenodo.25105024}{doi:10.5281/zenodo.25105024}.
+\bibitem{AtCorr} Atashbar, T. (2026). The Cost of Private Correlation in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25107860}{doi:10.5281/zenodo.25107860}.
+\bibitem{AtCapacity} Atashbar, T. (2026). The Value of Private Message Capacity: Algebraic Criteria and a Hierarchy of Rates. Zenodo. \href{https://doi.org/10.5281/zenodo.25105799}{doi:10.5281/zenodo.25105799}.
+\bibitem{AtFinite} Atashbar, T. (2026). When Do Finitely Many Private Messages Suffice? Exact Implementation and Bounded Approximation in Coordination Games. Zenodo. \href{https://doi.org/10.5281/zenodo.25105734}{doi:10.5281/zenodo.25105734}.
+\bibitem{IP} Inostroza, N., and A. Pavan (2025). Adversarial Coordination and Public Information Design. \emph{Theoretical Economics} 20(2), 763--813. \href{https://doi.org/10.3982/TE5768}{doi:10.3982/TE5768}.
+\bibitem{LSZ} Li, F., Y. Song, and M. Zhao (2023). Global Manipulation by Local Obfuscation. \emph{Journal of Economic Theory} 207, 105575. \href{https://doi.org/10.1016/j.jet.2022.105575}{doi:10.1016/j.jet.2022.105575}.
+\bibitem{MPT} Mathevet, L., J. Perego, and I. Taneva (2020). On Information Design in Games. \emph{Journal of Political Economy} 128(4), 1370--1404. \href{https://doi.org/10.1086/705332}{doi:10.1086/705332}.
+\bibitem{MOT} Morris, S., D. Oyama, and S. Takahashi (2024). Implementation via Information Design in Binary-Action Supermodular Games. \emph{Econometrica} 92(3), 775--813. \href{https://doi.org/10.3982/ECTA19149}{doi:10.3982/ECTA19149}.
+\bibitem{Rubinstein} Rubinstein, A. (1989). The Electronic Mail Game: Strategic Behavior under ``Almost Common Knowledge''. \emph{American Economic Review} 79(3), 385--391.
+\bibitem{Taneva} Taneva, I. (2019). Information Design. \emph{American Economic Journal: Microeconomics} 11(4), 151--185. \href{https://doi.org/10.1257/mic.20170351}{doi:10.1257/mic.20170351}.
+\end{thebibliography}
+\end{document}

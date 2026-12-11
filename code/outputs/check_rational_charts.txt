@@ -1,0 +1,13 @@
+$ python3 -I -B check_rational_charts.py
+Exact target: favorable 1/100, costly 799/265335
+Exact correlated design: 3 labels per player; pooled high slack 1/530670
+ 1 palindromes: scaled TV error 3.254147e-07 (exact rational checks)
+ 2 palindromes: scaled TV error 3.254193e-07 (exact rational checks)
+ 4 palindromes: scaled TV error 3.254204e-07 (exact rational checks)
+ 8 palindromes: scaled TV error 3.254207e-07 (exact rational checks)
+16 palindromes: scaled TV error 3.254208e-07 (exact rational checks)
+PASS
+
+real	0m3.174s
+user	0m0.092s
+sys	0m0.187s

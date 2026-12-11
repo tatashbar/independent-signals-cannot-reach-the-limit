@@ -1,0 +1,12 @@
+$ python3 -I -B check_integer_intervals.py
+witness passes all exact outward tests
+topology 11: 498 boxes, 121 subdivisions, maximum frontier 255
+topology 12: 2794 boxes, 1269 subdivisions, maximum frontier 255
+topology 21: 414 boxes, 79 subdivisions, maximum frontier 255
+topology 22: 262 boxes, 3 subdivisions, maximum frontier 255
+certified 1.40434901 < public supremum < 1.40434902
+note: the upper bound is certified for the tight family; it bounds the public supremum under Claim R of the paper
+
+real	0m41.598s
+user	0m0.108s
+sys	0m0.109s

@@ -1,0 +1,11 @@
+$ python3 -I -B check_sharp_rate.py
+initial singular shares: 112699/388051, 137676/388051, 137676/388051
+pure control 1: diagonals 1164153/1232000, 27011551191/10865428000; off-diagonal 0; determinant 81034653573/34496000000
+pure control 2: diagonals 1164153/1232000, 3425035309/10865428000; off-diagonal -30391/56000; determinant 28841059/8624000000
+pure control 3: diagonals 1164153/1232000, 3425035309/10865428000; off-diagonal 30391/56000; determinant 28841059/8624000000
+palindromic blocks: exact first and all ordered second integrals; nonsymmetric control differs
+pure-axis linear extremal: exact c^2*l^3/12 identity and cubic aggregation control
+
+real	0m1.052s
+user	0m0.046s
+sys	0m0.217s

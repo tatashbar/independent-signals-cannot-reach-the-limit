@@ -1,0 +1,6 @@
+$ python3 -I -B check_public_bit.py
+PASS: public Bayes plausibility; strict planned highs and terminal lows; exact full state-action laws
+
+real	0m0.567s
+user	0m0.077s
+sys	0m0.123s

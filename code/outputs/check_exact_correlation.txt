@@ -1,0 +1,9 @@
+$ python3 -I -B check_exact_correlation.py
+M=8: exact target and strict rows, labels (17,9), binary seed; ceil(M^2 q)=4, ceil(M^4 chi^2)=1, ceil(M^2 informative upper)=1
+M=16: exact target and strict rows, labels (33,17), binary seed; ceil(M^2 q)=4, ceil(M^4 chi^2)=1, ceil(M^2 informative upper)=1
+M=32: exact target and strict rows, labels (65,33), binary seed; ceil(M^2 q)=4, ceil(M^4 chi^2)=1, ceil(M^2 informative upper)=1
+PASS: signed corrections, exact action law, conditional product components
+
+real	0m1.145s
+user	0m0.061s
+sys	0m0.139s
